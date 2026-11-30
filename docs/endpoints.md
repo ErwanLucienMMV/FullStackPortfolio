@@ -321,9 +321,13 @@ valid. Localize descriptions in the French/English JSON while keeping IDs stable
 Add any further skills to those files once you decide which ones to display.
 The response order is the display order. A successful empty list is valid.
 
-Skills and document metadata now use the API by default. Explicitly setting
-`PORTFOLIO_CONFIG.source` to `fixtures` still enables their old sample-data mode.
-In API mode, failures show the existing error/retry UI without a fixture fallback.
+Skills and document metadata use the API by default. Setting
+`PORTFOLIO_CONFIG.source` to `fixtures` selects exported backend content for all
+portfolio resources, including projects and journey. The GitHub Pages build uses
+this mode and bundles supplied documents and diagrams; live statistics remain
+offline and contact uses LinkedIn. See the [Pages guide](../doc/github-pages.md).
+In API mode, skills/document failures show the existing error/retry UI without a
+fixture fallback.
 
 ## Documents and downloads
 

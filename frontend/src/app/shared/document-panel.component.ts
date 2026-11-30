@@ -28,7 +28,7 @@ export class DocumentPanelComponent {
     // Embed only the site's or configured API's documents, never arbitrary origins.
     const origin = this.document.location.origin;
     try {
-      const url = new URL(pdf.url, origin);
+      const url = new URL(pdf.url, this.document.baseURI);
       const apiOrigin = new URL(this.config.apiBaseUrl, origin).origin;
       if (!['http:', 'https:'].includes(url.protocol) || ![origin, apiOrigin].includes(url.origin)) return null;
       return this.sanitizer.bypassSecurityTrustResourceUrl(url.href);

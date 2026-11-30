@@ -5,6 +5,9 @@
   "scripts": {
     "start": "ng serve",
     "build": "ng build",
+    "build:pages": "node scripts/build-pages.mjs",
+    "content:sync": "node ../scripts/sync-content.mjs",
+    "test:pages": "node test/pages.browser.mjs",
     "test": "ng test --watch=false",
     "i18n:extract": "ng extract-i18n --format=xlf2 --output-path=src/locale",
     "serve:ssr": "node dist/portfolio/server/server.mjs",

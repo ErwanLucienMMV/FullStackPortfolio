@@ -37,4 +37,10 @@ describe('Localized page URLs', () => {
     expect(languageUrl('/en/projects/unknown', 'fr')).toBe('/fr/projects/unknown');
     expect(languageUrl('/unknown', 'en')).toBe('/en/unknown');
   });
+
+  it('detects the locale below the GitHub Pages repository path', () => {
+    expect(localeFromPath('/FullStackPortfolio/en/projects', '/FullStackPortfolio/')).toBe('en');
+    expect(localeFromPath('/FullStackPortfolio/fr/projets', '/FullStackPortfolio/')).toBe('fr');
+    expect(localeFromPath('/FullStackPortfolio/english', '/FullStackPortfolio/')).toBe('fr');
+  });
 });

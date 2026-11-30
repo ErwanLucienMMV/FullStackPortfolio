@@ -16,3 +16,6 @@ backend.env
 **/fullchain.pem
 /portfolio-deploy-key*
 /portfolio-certificate.pem
+# Exported from backend sources by scripts/sync-content.mjs.
+frontend/public/diagrams/
+frontend/public/documents/

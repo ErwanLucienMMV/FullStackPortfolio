@@ -71,6 +71,19 @@
                 }
               ]
             },
+            "github-pages": {
+              "outputPath": "dist/pages",
+              "outputMode": "static",
+              "ssr": false,
+              "server": false,
+              "localize": false,
+              "fileReplacements": [
+                {
+                  "replace": "src/app/core/deployment.ts",
+                  "with": "src/app/core/deployment.pages.ts"
+                }
+              ]
+            },
             "development": {
               "optimization": false,
               "sourceMap": true,

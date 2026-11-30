@@ -112,14 +112,28 @@ describe('PortfolioRepository', () => {
     http.expectOne('/api/documents?locale=en').flush({ resumePdf: null, resumeDocx: null, portfolioPdf: null });
   });
 
-  it('retains explicit fixture mode for skills and documents', () => {
+  it('loads all static content without requesting the API and resolves static diagrams', () => {
     TestBed.overrideProvider(PORTFOLIO_CONFIG, { useValue: { source: 'fixtures', apiBaseUrl: '/api' } });
     const repository = TestBed.inject(PortfolioRepository);
     const http = TestBed.inject(HttpTestingController);
+    let projects: readonly Project[] = [];
+    repository.projects('fullstack').subscribe(value => projects = value);
+    http.expectOne('data/projects.fr.json').flush(frenchProjects);
+    expect(projects.length).toBeGreaterThan(0);
+    expect(projects.every(project => project.categories.includes('fullstack'))).toBe(true);
+    expect(projects.find(project => project.id === 'full-stack-portfolio')?.caseStudy?.diagramUrl)
+      .toBe('diagrams/full-stack-portfolio.svg');
+    repository.journey().subscribe();
+    http.expectOne('data/journey.fr.json').flush([]);
     repository.skills().subscribe();
     http.expectOne('data/skills.fr.json').flush([]);
     repository.documents().subscribe();
     http.expectOne('data/documents.fr.json').flush({ resumePdf: null, resumeDocx: null, portfolioPdf: null });
+    let unavailable = 0;
+    repository.githubStats().subscribe({ error: () => unavailable++ });
+    repository.githubLanguages().subscribe({ error: () => unavailable++ });
+    expect(unavailable).toBe(2);
+    http.expectNone(request => request.url.startsWith('/api/'));
   });
 
   it.each([

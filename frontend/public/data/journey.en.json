@@ -19,8 +19,8 @@
           "technologies": [
             "Angular",
             "TypeScript",
-			"NestJS",
-			"Docker",
+            "NestJS",
+            "Docker",
             "GraphQL"
           ]
         }

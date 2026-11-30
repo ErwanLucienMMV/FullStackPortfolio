@@ -1,4 +1,4 @@
-<a class="skip-link" [href]="currentUrl().split('#')[0] + '#main-content'" i18n="@@skipToContent">Aller au contenu</a>
+<a class="skip-link" [href]="externalHref(currentUrl().split('#')[0] + '#main-content')" i18n="@@skipToContent">Aller au contenu</a>
 <header class="site-header shell">
   <a [routerLink]="links.path('home')" class="brand" aria-label="Erwan Maigne Montamat — Accueil" i18n-aria-label="@@brandHome">&lt;/ ERWAN.M /&gt;</a>
   <button type="button" class="menu-toggle button button-secondary" [attr.aria-expanded]="menuOpen()" aria-controls="main-navigation" (click)="menuOpen.set(!menuOpen())" i18n="@@menu">Menu</button>

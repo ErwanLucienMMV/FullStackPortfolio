@@ -293,15 +293,23 @@
     </unit>
     <unit id="contactFormTitle">
       <notes>
-        <note category="location">src/app/pages/contact.page.html:12,13</note>
+        <note category="location">src/app/pages/contact.page.html:12,14</note>
       </notes>
       <segment>
         <source>Un projet ? Une opportunité ?</source>
       </segment>
     </unit>
+    <unit id="staticContact">
+      <notes>
+        <note category="location">src/app/pages/contact.page.html:14,16</note>
+      </notes>
+      <segment>
+        <source>Pour me contacter, retrouvez-moi sur LinkedIn.</source>
+      </segment>
+    </unit>
     <unit id="nameLabel">
       <notes>
-        <note category="location">src/app/pages/contact.page.html:15</note>
+        <note category="location">src/app/pages/contact.page.html:18</note>
       </notes>
       <segment>
         <source>Nom</source>
@@ -309,7 +317,7 @@
     </unit>
     <unit id="namePlaceholder">
       <notes>
-        <note category="location">src/app/pages/contact.page.html:15,16</note>
+        <note category="location">src/app/pages/contact.page.html:18,19</note>
       </notes>
       <segment>
         <source>Votre nom</source>
@@ -317,7 +325,7 @@
     </unit>
     <unit id="emailLabel">
       <notes>
-        <note category="location">src/app/pages/contact.page.html:18</note>
+        <note category="location">src/app/pages/contact.page.html:21</note>
       </notes>
       <segment>
         <source>Email</source>
@@ -325,7 +333,7 @@
     </unit>
     <unit id="emailPlaceholder">
       <notes>
-        <note category="location">src/app/pages/contact.page.html:18,19</note>
+        <note category="location">src/app/pages/contact.page.html:21,22</note>
       </notes>
       <segment>
         <source>vous@entreprise.fr</source>
@@ -333,7 +341,7 @@
     </unit>
     <unit id="subjectLabel">
       <notes>
-        <note category="location">src/app/pages/contact.page.html:22</note>
+        <note category="location">src/app/pages/contact.page.html:25</note>
       </notes>
       <segment>
         <source>Objet</source>
@@ -341,7 +349,7 @@
     </unit>
     <unit id="subjectPlaceholder">
       <notes>
-        <note category="location">src/app/pages/contact.page.html:22,23</note>
+        <note category="location">src/app/pages/contact.page.html:25,26</note>
       </notes>
       <segment>
         <source>De quoi souhaitez-vous parler ?</source>
@@ -349,7 +357,7 @@
     </unit>
     <unit id="messageLabel">
       <notes>
-        <note category="location">src/app/pages/contact.page.html:25</note>
+        <note category="location">src/app/pages/contact.page.html:28</note>
       </notes>
       <segment>
         <source>Message</source>
@@ -357,7 +365,7 @@
     </unit>
     <unit id="messagePlaceholder">
       <notes>
-        <note category="location">src/app/pages/contact.page.html:25,26</note>
+        <note category="location">src/app/pages/contact.page.html:28,29</note>
       </notes>
       <segment>
         <source>Écrivez votre message ici…</source>
@@ -365,7 +373,7 @@
     </unit>
     <unit id="sendingMessage">
       <notes>
-        <note category="location">src/app/pages/contact.page.html:30,32</note>
+        <note category="location">src/app/pages/contact.page.html:33,35</note>
       </notes>
       <segment>
         <source>Envoi en cours…</source>
@@ -373,7 +381,7 @@
     </unit>
     <unit id="sendMessageButton">
       <notes>
-        <note category="location">src/app/pages/contact.page.html:32,33</note>
+        <note category="location">src/app/pages/contact.page.html:35,36</note>
       </notes>
       <segment>
         <source>Envoyer le message <pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/span&gt;">→</pc></source>
@@ -381,7 +389,7 @@
     </unit>
     <unit id="contactProcessing">
       <notes>
-        <note category="location">src/app/pages/contact.page.html:35,36</note>
+        <note category="location">src/app/pages/contact.page.html:38,39</note>
       </notes>
       <segment>
         <source>Votre message est en cours de traitement…</source>
@@ -389,7 +397,7 @@
     </unit>
     <unit id="contactRateLimited">
       <notes>
-        <note category="location">src/app/pages/contact.page.html:36,37</note>
+        <note category="location">src/app/pages/contact.page.html:39,40</note>
       </notes>
       <segment>
         <source>Trop de messages envoyés. Patientez une minute avant de réessayer.</source>
@@ -397,7 +405,7 @@
     </unit>
     <unit id="contactError">
       <notes>
-        <note category="location">src/app/pages/contact.page.html:37,38</note>
+        <note category="location">src/app/pages/contact.page.html:40,41</note>
       </notes>
       <segment>
         <source>Une erreur s&apos;est produite</source>
@@ -405,7 +413,7 @@
     </unit>
     <unit id="contactSuccess">
       <notes>
-        <note category="location">src/app/pages/contact.page.html:38,42</note>
+        <note category="location">src/app/pages/contact.page.html:41,46</note>
       </notes>
       <segment>
         <source>Votre message a bien été envoyé.</source>
@@ -413,7 +421,7 @@
     </unit>
     <unit id="resumeEyebrow">
       <notes>
-        <note category="location">src/app/pages/contact.page.html:43</note>
+        <note category="location">src/app/pages/contact.page.html:47</note>
       </notes>
       <segment>
         <source>02 / CV</source>
@@ -421,7 +429,7 @@
     </unit>
     <unit id="resumeTitle">
       <notes>
-        <note category="location">src/app/pages/contact.page.html:43</note>
+        <note category="location">src/app/pages/contact.page.html:47</note>
       </notes>
       <segment>
         <source>Mon parcours en un document</source>
@@ -429,7 +437,7 @@
     </unit>
     <unit id="resumeDescription">
       <notes>
-        <note category="location">src/app/pages/contact.page.html:43,45</note>
+        <note category="location">src/app/pages/contact.page.html:47,49</note>
       </notes>
       <segment>
         <source>Retrouvez mes expériences et mes compétences aux formats PDF et DOCX.</source>
@@ -437,7 +445,7 @@
     </unit>
     <unit id="sectionLoadError">
       <notes>
-        <note category="location">src/app/pages/contact.page.html:47,49</note>
+        <note category="location">src/app/pages/contact.page.html:51,53</note>
         <note category="location">src/app/pages/home.page.html:42,46</note>
         <note category="location">src/app/pages/home.page.html:50,52</note>
         <note category="location">src/app/pages/skills.page.html:17,19</note>

@@ -1,9 +1,11 @@
 import { loadTranslations } from '@angular/localize';
 import { localeFromPath } from './app/core/locale-routing';
 import { setPageMetadata } from './app/core/page-metadata';
+import { deployment } from './app/core/deployment';
 
 async function start() {
-  const locale = localeFromPath(window.location.pathname);
+  const basePath = deployment.static ? new URL(document.baseURI).pathname : '/';
+  const locale = localeFromPath(window.location.pathname, basePath);
   setPageMetadata(document, locale);
   if (locale === 'en') {
     const { default: translations } = await import('./locale/messages.en.json');

@@ -10,6 +10,9 @@
     <p class="location" i18n="@@location">Évry-Courcouronnes (91) &nbsp; · &nbsp; Île-de-France</p>
   </section>
   <section class="panel contact-form"><p class="eyebrow" i18n="@@sendMessage">Envoyer un message</p><h2 i18n="@@contactFormTitle">Un projet ? Une opportunité ?</h2>
+    @if (config.source === 'fixtures') {
+      <p class="form-note" role="status" i18n="@@staticContact">Pour me contacter, retrouvez-moi sur LinkedIn.</p>
+    } @else {
     <form (submit)="submit($event)" novalidate [attr.aria-busy]="status() === 'sending'">
       <div class="form-row">
         <label><span i18n="@@nameLabel">Nom</span><input name="name" [attr.maxlength]="limits.name" autocomplete="name" required [disabled]="status() === 'sending'" [attr.aria-invalid]="!!errors().name || null" [attr.aria-describedby]="errors().name ? 'name-error' : null" placeholder="Votre nom" i18n-placeholder="@@namePlaceholder">
@@ -37,6 +40,7 @@
       @if (status() === 'error' && !rateLimited()) { <p class="form-note field-error" role="alert" i18n="@@contactError">Une erreur s'est produite</p> }
       @if (status() === 'success') { <p class="form-note" role="status" i18n="@@contactSuccess">Votre message a bien été envoyé.</p> }
     </form>
+    }
   </section>
 </div>
 <section class="page-section" [id]="links.anchors.resume" aria-labelledby="resume-title">

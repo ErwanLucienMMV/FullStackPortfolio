@@ -41,7 +41,7 @@ export class ContactPage {
 
   submit(event: Event) {
     event.preventDefault();
-    if (this.status() === 'sending') return;
+    if (this.config.source === 'fixtures' || this.status() === 'sending') return;
 
     const form = event.currentTarget as HTMLFormElement;
     const data = new FormData(form);

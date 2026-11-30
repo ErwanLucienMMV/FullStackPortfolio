@@ -4,13 +4,14 @@ import { ApplicationConfig, LOCALE_ID } from '@angular/core';
 import { provideRouter, withInMemoryScrolling } from '@angular/router';
 import { routes } from './app.routes';
 import { provideClientHydration, withI18nSupport } from '@angular/platform-browser';
+import { deployment } from './core/deployment';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideHttpClient(withFetch()),
-    provideClientHydration(withI18nSupport()),
+    ...(deployment.static ? [] : [provideClientHydration(withI18nSupport())]),
     // Locale prefixes already belong to our routes; the HTML base locates assets.
-    { provide: APP_BASE_HREF, useValue: '/' },
+    { provide: APP_BASE_HREF, useFactory: (document: Document) => deployment.static ? new URL(document.baseURI).pathname : '/', deps: [DOCUMENT] },
     provideRouter(routes, withInMemoryScrolling({
       anchorScrolling: 'enabled',
       scrollPositionRestoration: 'enabled',

@@ -1,0 +1,77 @@
+name: Angular GitHub Pages
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - frontend/**
+      - backend/src/content/data/**
+      - backend/src/content/diagrams/**
+      - backend/documents/**
+      - contracts/**
+      - scripts/**
+      - .github/workflows/pages.yml
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NG_BUILD_MAX_WORKERS: '2'
+
+jobs:
+  build:
+    permissions:
+      contents: read
+      pages: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 26.13.1
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: node scripts/check-content.mjs
+      - run: npm ci
+        working-directory: frontend
+      - name: Read Pages configuration
+        id: pages
+        if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@v5
+      - name: Build static portfolio
+        working-directory: frontend
+        env:
+          PAGES_BASE_PATH: ${{ github.event_name == 'pull_request' && format('/{0}/', github.event.repository.name) || format('{0}/', steps.pages.outputs.base_path) }}
+        run: npm run build:pages
+      - name: Check static routes and assets in Chromium
+        working-directory: frontend
+        run: |
+          npx playwright install --with-deps chromium
+          npm run test:pages
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: frontend/dist/pages/browser
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy Angular
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,4 +1,5 @@
 import { InjectionToken } from '@angular/core';
+import { deployment } from './deployment';
 
 export interface PortfolioConfig {
   source: 'fixtures' | 'api';
@@ -7,11 +8,11 @@ export interface PortfolioConfig {
   linkedinUrl: string | null;
 }
 
-// All content uses the API by default. Fixture mode remains available for skills/documents.
+// Pages uses the backend's exported content; the server deployment uses the API.
 export const PORTFOLIO_CONFIG = new InjectionToken<PortfolioConfig>('PORTFOLIO_CONFIG', {
   providedIn: 'root',
   factory: () => ({
-    source: 'api',
+    source: deployment.static ? 'fixtures' : 'api',
     apiBaseUrl: '/api',
     githubUrl: 'https://github.com/ErwanLucienMMV',
     linkedinUrl: 'https://www.linkedin.com/in/erwan-maigne-montamat/',

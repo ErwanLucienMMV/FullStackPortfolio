@@ -1,4 +1,4 @@
-import { DOCUMENT } from '@angular/common';
+import { DOCUMENT, Location } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationCancel, NavigationEnd, NavigationError, NavigationStart, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
@@ -18,6 +18,7 @@ export class AppComponent {
   readonly config = inject(PORTFOLIO_CONFIG);
   readonly links = inject(LocaleLinks);
   private readonly document = inject(DOCUMENT);
+  private readonly location = inject(Location);
   private readonly router = inject(Router);
   readonly menuOpen = signal(false);
   readonly year = new Date().getFullYear();
@@ -32,5 +33,6 @@ export class AppComponent {
   ), { initialValue: 'ready' });
 
   reload() { this.document.defaultView?.location.reload(); }
-  languageHref(locale: SiteLocale) { return languageUrl(this.currentUrl(), locale); }
+  externalHref(url: string) { return this.location.prepareExternalUrl(url); }
+  languageHref(locale: SiteLocale) { return this.externalHref(languageUrl(this.currentUrl(), locale)); }
 }

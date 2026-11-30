@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { documentMetadata } from './sync-content.mjs';
 const root = new URL('../', import.meta.url);
 for (const locale of ['fr', 'en']) {
   for (const resource of ['projects', 'journey', 'skills']) {
@@ -11,4 +12,7 @@ for (const locale of ['fr', 'en']) {
     assert.equal(new Set(api.map(row => row.id)).size, api.length, `Duplicate IDs in ${filename}`);
     console.log(`Content and fallback match: ${filename}`);
   }
+  const documents = JSON.parse(await readFile(new URL(`frontend/public/data/documents.${locale}.json`, root), 'utf8'));
+  assert.deepEqual(documents, await documentMetadata(locale), `Document placeholders do not match supplied files: ${locale}`);
+  console.log(`Document metadata matches backend files: ${locale}`);
 }

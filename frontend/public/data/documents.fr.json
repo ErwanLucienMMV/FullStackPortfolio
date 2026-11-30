@@ -1,1 +1,11 @@
-{ "resumePdf": null, "resumeDocx": null, "portfolioPdf": null }
+{
+  "resumePdf": {
+    "url": "documents/fr/resume.pdf",
+    "filename": "resume.fr.pdf"
+  },
+  "resumeDocx": {
+    "url": "documents/fr/resume.docx",
+    "filename": "resume.fr.docx"
+  },
+  "portfolioPdf": null
+}

@@ -11,8 +11,9 @@ export const ANCHORS = {
   en: { resume: 'resume', caseStudy: 'case-study' },
 } as const;
 
-export function localeFromPath(pathname: string): SiteLocale {
-  return /^\/en(?:\/|$)/.test(pathname) ? 'en' : 'fr';
+export function localeFromPath(pathname: string, basePath = '/'): SiteLocale {
+  const path = pathname.startsWith(basePath) ? `/${pathname.slice(basePath.length)}` : pathname;
+  return /^\/en(?:\/|$)/.test(path) ? 'en' : 'fr';
 }
 
 export function pagePath(locale: SiteLocale, page: PageName): string {

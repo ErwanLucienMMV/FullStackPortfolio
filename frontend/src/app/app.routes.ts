@@ -1,4 +1,5 @@
-import { Routes } from '@angular/router';
+import { inject } from '@angular/core';
+import { RedirectFunction, Router, Routes } from '@angular/router';
 import { PageName, PAGE_PATHS, SiteLocale } from './core/locale-routing';
 
 function localizedRoutes(locale: SiteLocale): Routes {
@@ -14,12 +15,16 @@ function localizedRoutes(locale: SiteLocale): Routes {
   ];
 }
 
+function redirectToFrench(path = ''): RedirectFunction {
+  return ({ queryParams, fragment }) => inject(Router).createUrlTree([`/fr${path ? `/${path}` : ''}`], { queryParams, fragment: fragment ?? undefined });
+}
+
 export const routes: Routes = [
   { path: 'fr', children: localizedRoutes('fr') },
   { path: 'en', children: localizedRoutes('en') },
-  { path: '', pathMatch: 'full', redirectTo: '/fr' },
+  { path: '', pathMatch: 'full', redirectTo: redirectToFrench() },
   ...(Object.keys(PAGE_PATHS.fr) as PageName[]).filter(page => page !== 'home').map(page => ({
-    path: PAGE_PATHS.fr[page], pathMatch: 'full' as const, redirectTo: `/fr/${PAGE_PATHS.fr[page]}`,
+    path: PAGE_PATHS.fr[page], pathMatch: 'full' as const, redirectTo: redirectToFrench(PAGE_PATHS.fr[page]),
   })),
   { path: '**', loadComponent: () => import('./pages/not-found.page').then(m => m.NotFoundPage) },
 ];
