@@ -205,9 +205,11 @@ paths. An example response is:
 ```
 
 The API discovers `resume.pdf`, `resume.docx`, and `portfolio.pdf` placed in
-`backend/documents/fr/` or `backend/documents/en/`. Compose mounts that directory
-read-only, and these document files are ignored by Git. Missing files return
-`null`; no documents are bundled today. The download endpoint streams the supplied
+`backend/documents/fr/` or `backend/documents/en/`. Development Compose mounts that directory
+read-only. The supplied French CV is tracked as `fr/resume.pdf` and `fr/resume.docx`
+and bundled in production; other document files remain ignored by Git. Production
+checks server-mounted documents first, then the bundle for missing files. English
+documents remain unavailable until supplied. Missing files return `null`. The download endpoint streams the supplied
 files and the UI enables downloads/preview from the returned metadata.
 
 Edit `backend/src/content/data/{projects,journey,skills}.{fr,en}.json` to populate

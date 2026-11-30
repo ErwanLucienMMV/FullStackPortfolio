@@ -11,12 +11,13 @@ FROM docker.io/library/node:26.13.1-bookworm-slim AS production
 RUN apt-get update && apt-get upgrade -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/* /usr/local/lib/node_modules/npm /opt/yarn-* \
     && rm -f /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/yarn /usr/local/bin/yarnpkg
-ENV NODE_ENV=production PORT=3000
+ENV NODE_ENV=production PORT=3000 PORTFOLIO_BUNDLED_DOCUMENTS_DIR=/app/bundled-documents
 WORKDIR /app
 COPY --from=build --chown=node:node /app/node_modules ./node_modules
 COPY --from=build --chown=node:node /app/dist ./dist
 COPY --chown=node:node backend/package.json ./
 COPY --chown=node:node contracts /contracts
+COPY --chown=node:node backend/documents /app/bundled-documents
 USER node
 EXPOSE 3000
 HEALTHCHECK --interval=15s --timeout=5s --start-period=20s --retries=3 \

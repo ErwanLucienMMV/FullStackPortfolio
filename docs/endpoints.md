@@ -351,7 +351,8 @@ public upload endpoint; supply the files on the server or through the host mount
 | `resumeDocx` | `backend/documents/fr/resume.docx` | `backend/documents/en/resume.docx` |
 | `portfolioPdf` | `backend/documents/fr/portfolio.pdf` | `backend/documents/en/portfolio.pdf` |
 
-No documents are bundled initially, so all keys return `null`. Missing, empty,
+The supplied French CV is bundled in PDF and DOCX; English documents and the
+portfolio PDF remain unavailable until supplied. Missing, empty,
 nonregular, and symlink files are unavailable. There is no cross-language file
 fallback. If one document is intended for both languages, place a copy in both
 directories. Permission or other storage errors return `503` with
@@ -369,8 +370,12 @@ the backend checks availability, not PDF/DOCX structure.
 
 `PORTFOLIO_DOCUMENTS_DIR` overrides the document root. It defaults to `documents/`
 relative to the backend working directory. Compose mounts `backend/documents/`
-read-only at `/app/documents`, keeping files outside the image. PDFs/DOCX files in
-this host directory are ignored by Git. Replacing a file is reflected on the next
+read-only at `/app/documents`. Production sets `PORTFOLIO_BUNDLED_DOCUMENTS_DIR` to
+`/app/bundled-documents`, populated from `backend/documents/` when the image is built.
+Only a missing server file falls back to that same locale's bundle; empty,
+nonregular or symlink overrides remain unavailable, and storage errors remain 503.
+The French `resume.pdf` and `resume.docx` are explicitly tracked; other PDFs/DOCX
+in the host directory are ignored by Git. Replacing a file is reflected on the next
 request; reload Angular to refresh its cached metadata. Production must forward
 `/api/documents/**` as well as `/api/documents`, since metadata URLs use that prefix.
 

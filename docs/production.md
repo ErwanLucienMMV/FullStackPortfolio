@@ -141,6 +141,9 @@ NestJS and never enter frontend assets. Use single quotes around values containi
 Optional public documents go in `documents/fr/` and `documents/en/` as `resume.pdf`,
 `resume.docx`, and `portfolio.pdf`. Set directories to 755 and files to 644 for
 container read access. Documents are mounted read-only and survive releases.
+The backend image includes the supplied French CV in PDF and DOCX. These are used
+when a matching server-mounted file is missing, so an empty document mount does not
+hide the bundled CV. Server files override the bundle; English files are separate.
 
 ## Configure GitHub Actions
 

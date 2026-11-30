@@ -58,6 +58,21 @@ export class DocumentsService {
 
   private async openDocument(language: string, name: DocumentName) {
     const directory = process.env.PORTFOLIO_DOCUMENTS_DIR || join(process.cwd(), 'documents');
+    const roots = [...new Set([directory, process.env.PORTFOLIO_BUNDLED_DOCUMENTS_DIR].filter((root): root is string => Boolean(root)))];
+    for (const root of roots) {
+      try {
+        return await this.openFile(root, language, name);
+      } catch (error) {
+        // Only missing files fall back. Invalid overrides and storage failures
+        // retain their explicit 404/503 behavior instead of exposing a bundle.
+        if (['ENOENT', 'ENOTDIR'].includes((error as NodeJS.ErrnoException).code ?? '')) continue;
+        throw error;
+      }
+    }
+    throw new NotFoundException('Document not found');
+  }
+
+  private async openFile(directory: string, language: string, name: DocumentName) {
     try {
       const file = await open(join(directory, language, name), constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK);
       try {
@@ -69,7 +84,8 @@ export class DocumentsService {
       }
       return file;
     } catch (error) {
-      if (error instanceof NotFoundException || ['ENOENT', 'ENOTDIR', 'ELOOP'].includes((error as NodeJS.ErrnoException).code ?? '')) {
+      if (['ENOENT', 'ENOTDIR'].includes((error as NodeJS.ErrnoException).code ?? '')) throw error;
+      if (error instanceof NotFoundException || (error as NodeJS.ErrnoException).code === 'ELOOP') {
         throw new NotFoundException('Document not found');
       }
       this.logger.error({ event: 'document_open_failed', ...failureDetails(error) });

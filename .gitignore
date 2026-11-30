@@ -7,6 +7,8 @@
 npm-debug.log*
 backend/documents/**/*.pdf
 backend/documents/**/*.docx
+!backend/documents/fr/resume.pdf
+!backend/documents/fr/resume.docx
 **/__pycache__/
 deploy/local/
 backend.env
