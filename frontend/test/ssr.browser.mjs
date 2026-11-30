@@ -24,7 +24,7 @@ try {
     const errors = [], apiRequests = [];
     page.on('pageerror', error => errors.push(error.message));
     page.on('console', message => {
-      if (message.type() === 'error' && /NG0\d+|hydration/i.test(message.text())) errors.push(message.text());
+      if (message.type() === 'error' && /NG0\d+|hydration|content security policy/i.test(message.text())) errors.push(message.text());
     });
     page.on('request', request => {
       if (new URL(request.url()).pathname.startsWith('/api/')) apiRequests.push(request.url());
@@ -33,6 +33,8 @@ try {
       json: { publicRepositories: 14, contributions: 42, mainLanguages: ['TypeScript'] },
     }));
     await page.addInitScript(() => {
+      window.__cspViolations = [];
+      document.addEventListener('securitypolicyviolation', event => window.__cspViolations.push(event.violatedDirective));
       const observer = new MutationObserver(() => {
         const heading = document.querySelector('main h1');
         if (heading) { window.__ssrHeading = heading; observer.disconnect(); }
@@ -83,7 +85,23 @@ try {
       assert.match(await svg.text(), /<svg\s/);
     }
     assert.deepEqual(errors, [], `${locale}: hydration/navigation errors`);
+    assert.deepEqual(await page.evaluate(() => window.__cspViolations), [], `${locale}: CSP blocked application behavior`);
+    const noncePolicies = await Promise.all([1, 2].map(async () => {
+      const response = await context.request.get(base + projectsPath);
+      assert.equal(response.status(), 200);
+      return /'nonce-([^']+)'/.exec(response.headers()['content-security-policy'] || '')?.[1];
+    }));
+    assert.ok(noncePolicies.every(Boolean), 'HTML responses must carry nonce policies');
+    assert.notEqual(noncePolicies[0], noncePolicies[1], 'Each HTML response must use a fresh nonce');
+    await page.evaluate(() => {
+      window.__untrustedScriptExecuted = false;
+      const script = document.createElement('script');
+      script.textContent = 'window.__untrustedScriptExecuted = true';
+      document.body.append(script);
+    });
+    await page.waitForFunction(() => window.__cspViolations.includes('script-src-elem'));
+    assert.equal(await page.evaluate(() => window.__untrustedScriptExecuted), false, 'CSP must block inline scripts without a nonce');
     await context.close();
   }
-  console.log('SSR browser checks passed: no-JS content, DOM reuse, transfer cache, both locales, navigation, menus, filters, API-served diagrams for every project.');
+  console.log('SSR browser checks passed: no-JS content, DOM reuse, transfer cache, both locales, navigation, menus, filters, API-served diagrams, fresh CSP nonces, blocked unauthorized scripts.');
 } finally { await browser.close(); }

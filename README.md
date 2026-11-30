@@ -5,6 +5,8 @@ NestJS API and Docker Compose for local development.
 
 See [the UML diagrams](docs/uml.md) for backend/frontend classes, content
 contracts, request sequences, loading states, and the production deployment.
+See [quality and security checks](docs/quality.md) for shared contracts, linting,
+audits, image scans, contact throttling, CSP, bundle budgets and runtime limits.
 
 Versions verified on 2026-11-24:
 
@@ -115,7 +117,9 @@ server and hydrate when entering the viewport. The GitHub language chart loads
 in the browser on viewport entry. Skeletons cover both lazy
 code loading and HTTP requests; failed requests have retry controls. Projects
 support category filtering, pagination, empty states, and selectable case studies.
-The project contract is defined in `frontend/src/app/core/project.contract.ts`.
+Canonical API contracts are defined in `contracts/index.d.ts`, with shared runtime
+categories and contact validation in `contracts/index.js`. Both applications consume
+the local `@portfolio/contracts` package; frontend contract files re-export its types.
 Projects use a `categories` list and may appear in several filters; both
 ft_transcendance and the completed 42matcha project belong to Fullstack, Back-end,
 Front-web, and DevOps. Projects using Docker belong in the DevOps category.
@@ -175,7 +179,7 @@ for the full content and configuration checklist.
 | `/documents?locale=fr` | `PortfolioDocuments` |
 | `/documents/files/fr/resume.pdf` | File stream, if supplied |
 
-Types live in `frontend/src/app/core/portfolio.models.ts`. Project, journey, skill, and
+Types are re-exported by `frontend/src/app/core/portfolio.models.ts`. Project, journey, skill, and
 document content is localized by the server; the client supplies its active locale.
 Shared requests are cached for the current application session. Failed requests
 can be retried, in-flight subscriptions are cancelled on component destruction,

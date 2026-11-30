@@ -1,4 +1,5 @@
-import { Injectable, NotFoundException, ServiceUnavailableException, StreamableFile } from '@nestjs/common';
+import { Injectable, Logger, NotFoundException, ServiceUnavailableException, StreamableFile } from '@nestjs/common';
+import { failureDetails } from '../diagnostics';
 import { constants } from 'node:fs';
 import { open } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -14,6 +15,7 @@ type DocumentName = keyof typeof DOCUMENTS;
 
 @Injectable()
 export class DocumentsService {
+  private readonly logger = new Logger(DocumentsService.name);
   async metadata(locale: unknown): Promise<PortfolioDocuments> {
     const language = contentLocale(locale);
     const result: PortfolioDocuments = { resumePdf: null, resumeDocx: null, portfolioPdf: null };
@@ -42,7 +44,8 @@ export class DocumentsService {
         type: document.type, length: stats.size,
         disposition: `${document.disposition}; filename="${this.filename(language, key)}"`,
       });
-    } catch {
+    } catch (error) {
+      this.logger.error({ event: 'document_stream_failed', ...failureDetails(error) });
       await file.close();
       throw new ServiceUnavailableException('Documents are temporarily unavailable');
     }
@@ -69,6 +72,7 @@ export class DocumentsService {
       if (error instanceof NotFoundException || ['ENOENT', 'ENOTDIR', 'ELOOP'].includes((error as NodeJS.ErrnoException).code ?? '')) {
         throw new NotFoundException('Document not found');
       }
+      this.logger.error({ event: 'document_open_failed', ...failureDetails(error) });
       throw new ServiceUnavailableException('Documents are temporarily unavailable');
     }
   }

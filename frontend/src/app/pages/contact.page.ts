@@ -1,4 +1,6 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { CONTACT_EMAIL_PATTERN, CONTACT_FIELD_LIMITS, contactFieldError } from '@portfolio/contracts';
+import type { ContactFieldError } from '@portfolio/contracts';
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { timeout } from 'rxjs';
@@ -18,9 +20,24 @@ export class ContactPage {
   readonly config = inject(PORTFOLIO_CONFIG);
   private readonly http = inject(HttpClient);
   private readonly destroyRef = inject(DestroyRef);
-  readonly emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  readonly errors = signal<Partial<Record<keyof ContactMessage, boolean>>>({});
+  readonly emailPattern = CONTACT_EMAIL_PATTERN;
+  readonly limits = CONTACT_FIELD_LIMITS;
+  readonly errors = signal<Partial<Record<keyof ContactMessage, ContactFieldError>>>({});
   readonly status = signal<'idle' | 'sending' | 'success' | 'error'>('idle');
+  readonly rateLimited = signal(false);
+
+  fieldError(field: keyof ContactMessage): string {
+    const error = this.errors()[field];
+    if (error === 'tooLong') return $localize`:@@contactTooLong:Maximum : ${this.limits[field]}:MAX_LENGTH: caractères.`;
+    if (error === 'invalid' && field !== 'email') return $localize`:@@contactInvalidField:Veuillez saisir une valeur valide, sans caractères de contrôle.`;
+    const messages = {
+      name: $localize`:@@nameRequired:Veuillez renseigner votre nom.`,
+      email: $localize`:@@emailInvalid:Veuillez saisir une adresse email valide.`,
+      subject: $localize`:@@subjectRequired:Veuillez renseigner l’objet de votre message.`,
+      message: $localize`:@@messageRequired:Veuillez écrire un message.`,
+    };
+    return messages[field];
+  }
 
   submit(event: Event) {
     event.preventDefault();
@@ -35,13 +52,14 @@ export class ContactPage {
       message: String(data.get('message') ?? '').trim(),
     };
     const errors = {
-      name: message.name.length === 0,
-      email: !this.emailPattern.test(message.email),
-      subject: message.subject.length === 0,
-      message: message.message.length === 0,
+      name: contactFieldError('name', message.name),
+      email: contactFieldError('email', message.email),
+      subject: contactFieldError('subject', message.subject),
+      message: contactFieldError('message', message.message),
     };
     this.errors.set(errors);
     this.status.set('idle');
+    this.rateLimited.set(false);
     if (Object.values(errors).some(Boolean)) return;
 
     this.status.set('sending');
@@ -53,7 +71,10 @@ export class ContactPage {
         this.status.set('success');
         form.reset();
       },
-      error: () => this.status.set('error'),
+      error: (error: unknown) => {
+        this.rateLimited.set(error instanceof HttpErrorResponse && error.status === 429);
+        this.status.set('error');
+      },
     });
   }
 }

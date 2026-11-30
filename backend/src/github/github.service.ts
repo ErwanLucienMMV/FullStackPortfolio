@@ -1,4 +1,5 @@
-import { Injectable, ServiceUnavailableException } from '@nestjs/common';
+import { Injectable, Logger, ServiceUnavailableException } from '@nestjs/common';
+import { DependencyFailure, failureDetails } from '../diagnostics';
 import {
   count, distribution, GITHUB_USERNAME, languageBytes, orderedLanguages,
   parseSelection, SELECTION_PATH, selectRepositories,
@@ -18,6 +19,7 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 
 @Injectable()
 export class GithubService {
+  private readonly logger = new Logger(GithubService.name);
   private cached?: Snapshot;
   private pending?: Promise<Snapshot>;
   private retryAt = 0;
@@ -37,7 +39,8 @@ export class GithubService {
     this.pending = this.refresh().then(snapshot => {
       this.cached = snapshot;
       return snapshot;
-    }).catch(() => {
+    }).catch((error: unknown) => {
+      this.logger.warn({ event: 'github_refresh_failed', ...failureDetails(error) });
       this.retryAt = Date.now() + RETRY_MS;
       // Never expose credentials, upstream bodies, or incomplete statistics.
       throw this.unavailable();
@@ -157,7 +160,7 @@ export class GithubService {
     });
     if (!response.ok && !(allowEmpty && response.status === 409)) {
       await response.body?.cancel();
-      throw new Error('GitHub request failed');
+      throw new DependencyFailure('github_http_error', response.status);
     }
     return response;
   }

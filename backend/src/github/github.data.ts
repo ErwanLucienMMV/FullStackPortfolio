@@ -70,6 +70,7 @@ export function selectRepositories(config: RepositorySelection, values: unknown[
 
 export function languageBytes(value: unknown): [string, number][] {
   return Object.entries(object(value)).map(([name, bytes]) => {
+    // eslint-disable-next-line no-control-regex -- Reject control characters in upstream language names.
     if (!name.trim() || name.length > 128 || /[\u0000-\u001f\u007f]/.test(name)) {
       throw new Error('Invalid language name');
     }

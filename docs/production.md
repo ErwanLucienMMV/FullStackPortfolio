@@ -7,6 +7,9 @@ Dockerfiles, non-root processes, read-only container filesystems, health checks,
 rotating logs, and persistent documents/certificates. Only **TCP 9042** is published.
 Nginx terminates HTTPS and redirects HTTP received on that same port to HTTPS.
 Its upstream removes `/api/` before forwarding requests to the private NestJS API.
+The ingress rate-limits contact submissions and sends a CSP with a fresh nonce
+for each server-rendered page. See [quality and security checks](quality.md) for
+the policies, regression commands, vulnerability gates and container resource limits.
 
 The final stack has three services: Nginx serves static assets and proxies page
 URLs to Angular SSR on private port 4000; NestJS remains private on port 3000.

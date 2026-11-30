@@ -261,7 +261,7 @@
     </unit>
     <unit id="viewLinkedin">
       <notes>
-        <note category="location">src/app/pages/contact.page.html:5,7</note>
+        <note category="location">src/app/pages/contact.page.html:5,6</note>
       </notes>
       <segment>
         <source>Voir mon profil professionnel <pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/span&gt;">↗</pc></source>
@@ -269,7 +269,7 @@
     </unit>
     <unit id="viewGithub">
       <notes>
-        <note category="location">src/app/pages/contact.page.html:8,10</note>
+        <note category="location">src/app/pages/contact.page.html:8,9</note>
       </notes>
       <segment>
         <source>Explorer mes repositories <pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/span&gt;">↗</pc></source>
@@ -315,14 +315,6 @@
         <source>Votre nom</source>
       </segment>
     </unit>
-    <unit id="nameRequired">
-      <notes>
-        <note category="location">src/app/pages/contact.page.html:16,18</note>
-      </notes>
-      <segment>
-        <source>Veuillez renseigner votre nom.</source>
-      </segment>
-    </unit>
     <unit id="emailLabel">
       <notes>
         <note category="location">src/app/pages/contact.page.html:18</note>
@@ -337,14 +329,6 @@
       </notes>
       <segment>
         <source>vous@entreprise.fr</source>
-      </segment>
-    </unit>
-    <unit id="emailInvalid">
-      <notes>
-        <note category="location">src/app/pages/contact.page.html:19,22</note>
-      </notes>
-      <segment>
-        <source>Veuillez saisir une adresse email valide.</source>
       </segment>
     </unit>
     <unit id="subjectLabel">
@@ -363,14 +347,6 @@
         <source>De quoi souhaitez-vous parler ?</source>
       </segment>
     </unit>
-    <unit id="subjectRequired">
-      <notes>
-        <note category="location">src/app/pages/contact.page.html:23,25</note>
-      </notes>
-      <segment>
-        <source>Veuillez renseigner l’objet de votre message.</source>
-      </segment>
-    </unit>
     <unit id="messageLabel">
       <notes>
         <note category="location">src/app/pages/contact.page.html:25</note>
@@ -387,14 +363,6 @@
         <source>Écrivez votre message ici…</source>
       </segment>
     </unit>
-    <unit id="messageRequired">
-      <notes>
-        <note category="location">src/app/pages/contact.page.html:26,28</note>
-      </notes>
-      <segment>
-        <source>Veuillez écrire un message.</source>
-      </segment>
-    </unit>
     <unit id="sendingMessage">
       <notes>
         <note category="location">src/app/pages/contact.page.html:30,32</note>
@@ -405,7 +373,7 @@
     </unit>
     <unit id="sendMessageButton">
       <notes>
-        <note category="location">src/app/pages/contact.page.html:32,34</note>
+        <note category="location">src/app/pages/contact.page.html:32,33</note>
       </notes>
       <segment>
         <source>Envoyer le message <pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/span&gt;">→</pc></source>
@@ -419,9 +387,17 @@
         <source>Votre message est en cours de traitement…</source>
       </segment>
     </unit>
-    <unit id="contactError">
+    <unit id="contactRateLimited">
       <notes>
         <note category="location">src/app/pages/contact.page.html:36,37</note>
+      </notes>
+      <segment>
+        <source>Trop de messages envoyés. Patientez une minute avant de réessayer.</source>
+      </segment>
+    </unit>
+    <unit id="contactError">
+      <notes>
+        <note category="location">src/app/pages/contact.page.html:37,38</note>
       </notes>
       <segment>
         <source>Une erreur s&apos;est produite</source>
@@ -429,7 +405,7 @@
     </unit>
     <unit id="contactSuccess">
       <notes>
-        <note category="location">src/app/pages/contact.page.html:37,41</note>
+        <note category="location">src/app/pages/contact.page.html:38,42</note>
       </notes>
       <segment>
         <source>Votre message a bien été envoyé.</source>
@@ -437,7 +413,7 @@
     </unit>
     <unit id="resumeEyebrow">
       <notes>
-        <note category="location">src/app/pages/contact.page.html:42</note>
+        <note category="location">src/app/pages/contact.page.html:43</note>
       </notes>
       <segment>
         <source>02 / CV</source>
@@ -445,7 +421,7 @@
     </unit>
     <unit id="resumeTitle">
       <notes>
-        <note category="location">src/app/pages/contact.page.html:42</note>
+        <note category="location">src/app/pages/contact.page.html:43</note>
       </notes>
       <segment>
         <source>Mon parcours en un document</source>
@@ -453,7 +429,7 @@
     </unit>
     <unit id="resumeDescription">
       <notes>
-        <note category="location">src/app/pages/contact.page.html:42,44</note>
+        <note category="location">src/app/pages/contact.page.html:43,45</note>
       </notes>
       <segment>
         <source>Retrouvez mes expériences et mes compétences aux formats PDF et DOCX.</source>
@@ -461,13 +437,61 @@
     </unit>
     <unit id="sectionLoadError">
       <notes>
-        <note category="location">src/app/pages/contact.page.html:46,48</note>
+        <note category="location">src/app/pages/contact.page.html:47,49</note>
         <note category="location">src/app/pages/home.page.html:42,46</note>
         <note category="location">src/app/pages/home.page.html:50,52</note>
         <note category="location">src/app/pages/skills.page.html:17,19</note>
       </notes>
       <segment>
         <source>Cette section n’a pas pu être chargée. Rechargez la page pour réessayer.</source>
+      </segment>
+    </unit>
+    <unit id="contactTooLong">
+      <notes>
+        <note category="location">src/app/pages/contact.page.ts:31</note>
+      </notes>
+      <segment>
+        <source>Maximum : <ph id="0" equiv="MAX_LENGTH" disp="this.limits[field]"/> caractères.</source>
+      </segment>
+    </unit>
+    <unit id="contactInvalidField">
+      <notes>
+        <note category="location">src/app/pages/contact.page.ts:32</note>
+      </notes>
+      <segment>
+        <source>Veuillez saisir une valeur valide, sans caractères de contrôle.</source>
+      </segment>
+    </unit>
+    <unit id="nameRequired">
+      <notes>
+        <note category="location">src/app/pages/contact.page.ts:34</note>
+      </notes>
+      <segment>
+        <source>Veuillez renseigner votre nom.</source>
+      </segment>
+    </unit>
+    <unit id="emailInvalid">
+      <notes>
+        <note category="location">src/app/pages/contact.page.ts:35</note>
+      </notes>
+      <segment>
+        <source>Veuillez saisir une adresse email valide.</source>
+      </segment>
+    </unit>
+    <unit id="subjectRequired">
+      <notes>
+        <note category="location">src/app/pages/contact.page.ts:36</note>
+      </notes>
+      <segment>
+        <source>Veuillez renseigner l’objet de votre message.</source>
+      </segment>
+    </unit>
+    <unit id="messageRequired">
+      <notes>
+        <note category="location">src/app/pages/contact.page.ts:37</note>
+      </notes>
+      <segment>
+        <source>Veuillez écrire un message.</source>
       </segment>
     </unit>
     <unit id="homeEyebrow">
@@ -520,7 +544,7 @@
     </unit>
     <unit id="approachEyebrow">
       <notes>
-        <note category="location">src/app/pages/home.page.html:26,28</note>
+        <note category="location">src/app/pages/home.page.html:26,27</note>
       </notes>
       <segment>
         <source>01 / En bref</source>
@@ -632,7 +656,7 @@
     </unit>
     <unit id="featuredDescription">
       <notes>
-        <note category="location">src/app/pages/home.page.html:46,48</note>
+        <note category="location">src/app/pages/home.page.html:46,47</note>
       </notes>
       <segment>
         <source>Une sélection de projets qui démontrent mes compétences techniques.</source>
@@ -673,7 +697,7 @@
     <unit id="retry">
       <notes>
         <note category="location">src/app/pages/journey.page.html:9,12</note>
-        <note category="location">src/app/pages/projects.page.html:36,40</note>
+        <note category="location">src/app/pages/projects.page.html:39,43</note>
         <note category="location">src/app/shared/document-panel.component.html:5,8</note>
         <note category="location">src/app/shared/language-chart.component.ts:26,29</note>
         <note category="location">src/app/shared/project-collection.component.html:14,17</note>
@@ -781,7 +805,7 @@
     </unit>
     <unit id="architectureNote">
       <notes>
-        <note category="location">src/app/pages/projects.page.html:13,15</note>
+        <note category="location">src/app/pages/projects.page.html:13,16</note>
       </notes>
       <segment>
         <source>Communication inter-services, observabilité et déploiement conteneurisé.</source>
@@ -789,7 +813,7 @@
     </unit>
     <unit id="contributions">
       <notes>
-        <note category="location">src/app/pages/projects.page.html:15,16</note>
+        <note category="location">src/app/pages/projects.page.html:17,18</note>
       </notes>
       <segment>
         <source>Mes contributions</source>
@@ -797,7 +821,7 @@
     </unit>
     <unit id="viewRepository">
       <notes>
-        <note category="location">src/app/pages/projects.page.html:18,19</note>
+        <note category="location">src/app/pages/projects.page.html:21,22</note>
       </notes>
       <segment>
         <source>Voir le dépôt GitHub <pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/span&gt;">↗</pc></source>
@@ -805,7 +829,7 @@
     </unit>
     <unit id="viewRepositoryPending">
       <notes>
-        <note category="location">src/app/pages/projects.page.html:20,21</note>
+        <note category="location">src/app/pages/projects.page.html:23,24</note>
       </notes>
       <segment>
         <source>Dépôt GitHub à venir <pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/span&gt;">→</pc></source>
@@ -813,7 +837,7 @@
     </unit>
     <unit id="architectureDiagram">
       <notes>
-        <note category="location">src/app/pages/projects.page.html:23,24</note>
+        <note category="location">src/app/pages/projects.page.html:26,27</note>
       </notes>
       <segment>
         <source>Architecture — Diagramme UML</source>
@@ -821,7 +845,7 @@
     </unit>
     <unit id="diagramPending">
       <notes>
-        <note category="location">src/app/pages/projects.page.html:25,27</note>
+        <note category="location">src/app/pages/projects.page.html:28,30</note>
       </notes>
       <segment>
         <source>Le diagramme d’architecture sera ajouté prochainement.</source>
@@ -829,7 +853,7 @@
     </unit>
     <unit id="personalReflection">
       <notes>
-        <note category="location">src/app/pages/projects.page.html:27,28</note>
+        <note category="location">src/app/pages/projects.page.html:30,31</note>
       </notes>
       <segment>
         <source>Retour d’expérience personnel</source>
@@ -837,7 +861,7 @@
     </unit>
     <unit id="reflectionPending">
       <notes>
-        <note category="location">src/app/pages/projects.page.html:28,32</note>
+        <note category="location">src/app/pages/projects.page.html:31,35</note>
       </notes>
       <segment>
         <source>Le retour d’expérience sur ce projet sera bientôt disponible.</source>
@@ -845,7 +869,7 @@
     </unit>
     <unit id="caseStudyPending">
       <notes>
-        <note category="location">src/app/pages/projects.page.html:32,36</note>
+        <note category="location">src/app/pages/projects.page.html:35,39</note>
       </notes>
       <segment>
         <source>L’étude de cas détaillée sera bientôt disponible.</source>
@@ -853,7 +877,7 @@
     </unit>
     <unit id="caseStudyError">
       <notes>
-        <note category="location">src/app/pages/projects.page.html:36</note>
+        <note category="location">src/app/pages/projects.page.html:39</note>
       </notes>
       <segment>
         <source>L’étude de cas n’a pas pu être chargée.</source>
@@ -861,7 +885,7 @@
     </unit>
     <unit id="opensourceEyebrow">
       <notes>
-        <note category="location">src/app/pages/projects.page.html:40</note>
+        <note category="location">src/app/pages/projects.page.html:43</note>
       </notes>
       <segment>
         <source>03 / Open source</source>
@@ -869,7 +893,7 @@
     </unit>
     <unit id="githubActivity">
       <notes>
-        <note category="location">src/app/pages/projects.page.html:40</note>
+        <note category="location">src/app/pages/projects.page.html:43</note>
       </notes>
       <segment>
         <source>Activité GitHub</source>
@@ -877,7 +901,7 @@
     </unit>
     <unit id="githubActivityDescription">
       <notes>
-        <note category="location">src/app/pages/projects.page.html:40,42</note>
+        <note category="location">src/app/pages/projects.page.html:43,45</note>
       </notes>
       <segment>
         <source>Mes statistiques d&apos;activites sur github</source>
@@ -885,7 +909,7 @@
     </unit>
     <unit id="publicRepositories">
       <notes>
-        <note category="location">src/app/pages/projects.page.html:44,45</note>
+        <note category="location">src/app/pages/projects.page.html:47,48</note>
       </notes>
       <segment>
         <source>Repositories publics</source>
@@ -893,7 +917,7 @@
     </unit>
     <unit id="githubContributions">
       <notes>
-        <note category="location">src/app/pages/projects.page.html:45,46</note>
+        <note category="location">src/app/pages/projects.page.html:48,51</note>
       </notes>
       <segment>
         <source>Contributions</source>
@@ -901,7 +925,7 @@
     </unit>
     <unit id="mainLanguages">
       <notes>
-        <note category="location">src/app/pages/projects.page.html:46,48</note>
+        <note category="location">src/app/pages/projects.page.html:57,60</note>
       </notes>
       <segment>
         <source>Langages principaux</source>
@@ -909,7 +933,7 @@
     </unit>
     <unit id="githubOffline">
       <notes>
-        <note category="location">src/app/pages/projects.page.html:48,50</note>
+        <note category="location">src/app/pages/projects.page.html:60,62</note>
         <note category="location">src/app/shared/language-chart.component.ts:19,23</note>
       </notes>
       <segment>
@@ -918,7 +942,7 @@
     </unit>
     <unit id="githubConnectionStatus">
       <notes>
-        <note category="location">src/app/pages/projects.page.html:51,55</note>
+        <note category="location">src/app/pages/projects.page.html:63,67</note>
       </notes>
       <segment>
         <source>Connexion GitHub</source>
@@ -1088,7 +1112,7 @@
     </unit>
     <unit id="downloadPortfolio">
       <notes>
-        <note category="location">src/app/shared/document-panel.component.html:15,17</note>
+        <note category="location">src/app/shared/document-panel.component.html:15,16</note>
       </notes>
       <segment>
         <source>Télécharger le portfolio <pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/span&gt;">↓</pc></source>
@@ -1264,7 +1288,7 @@
     </unit>
     <unit id="pageNumber">
       <notes>
-        <note category="location">src/app/shared/project-collection.component.html:52,53</note>
+        <note category="location">src/app/shared/project-collection.component.html:52</note>
       </notes>
       <segment>
         <source>Page <ph id="0" equiv="INTERPOLATION" disp="{{ number + 1 }}"/></source>

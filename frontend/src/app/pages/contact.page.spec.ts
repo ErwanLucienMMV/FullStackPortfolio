@@ -1,6 +1,6 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, DeferBlockBehavior, TestBed } from '@angular/core/testing';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ContactPage } from './contact.page';
 
@@ -10,7 +10,7 @@ describe('ContactPage', () => {
   let form: HTMLFormElement;
 
   beforeEach(() => {
-    TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting()] });
+    TestBed.configureTestingModule({ deferBlockBehavior: DeferBlockBehavior.Manual, providers: [provideHttpClient(), provideHttpClientTesting()] });
     fixture = TestBed.createComponent(ContactPage);
     http = TestBed.inject(HttpTestingController);
     fixture.detectChanges();
@@ -66,6 +66,24 @@ describe('ContactPage', () => {
     expect(form.textContent).toContain('Votre message a bien été envoyé.');
     expect(field('message').value).toBe('');
     expect(form.querySelector('button')!.disabled).toBe(false);
+  });
+
+  it.each([['name', 120], ['email', 254], ['subject', 200], ['message', 10_000]])('rejects an oversized %s and exposes its limit', (name, limit) => {
+    fill({ [name]: 'x'.repeat(Number(limit) + 1) });
+    submit();
+    http.expectNone('/api/contact-form');
+    expect(field(String(name)).getAttribute('maxlength')).toBe(String(limit));
+    expect(field(String(name)).getAttribute('aria-invalid')).toBe('true');
+    expect(form.querySelector(`#${name}-error`)!.textContent).toContain(String(limit));
+  });
+
+  it('explains throttling and retains the message for a later retry', () => {
+    fill();
+    submit();
+    http.expectOne('/api/contact-form').flush({}, { status: 429, statusText: 'Too Many Requests' });
+    fixture.detectChanges();
+    expect(form.querySelector('[role="alert"]')!.textContent).toContain('Patientez une minute');
+    expect(field('message').value).toBe('Bonjour !');
   });
 
   it('shows the requested error, keeps entered text, and allows retry after an API failure', () => {

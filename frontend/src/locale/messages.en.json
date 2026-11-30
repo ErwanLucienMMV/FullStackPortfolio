@@ -178,6 +178,9 @@
     "languageStatsError": "Language statistics could not be loaded.",
     "languageStatsEmpty": "No language data is available yet.",
     "repositoryDistributionNote": "Percentages represent the distribution of code across the selected repositories.",
-    "otherLanguages": "Other"
+    "otherLanguages": "Other",
+    "contactTooLong": "Maximum: {$MAX_LENGTH} characters.",
+    "contactInvalidField": "Please enter a valid value without control characters.",
+    "contactRateLimited": "Too many messages sent. Wait a minute before trying again."
   }
 }

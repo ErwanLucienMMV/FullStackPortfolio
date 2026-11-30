@@ -1,16 +1,4 @@
-export interface GithubStats {
-  publicRepositories: number;
-  contributions: number;
-  mainLanguages: string[];
-}
-
-export interface GithubLanguageDistribution {
-  username: string;
-  repositories: string[];
-  totalBytes: number;
-  languages: { name: string; bytes: number; percentage: number }[];
-  updatedAt: string;
-}
+export type { GithubStats, GithubLanguageDistribution } from '@portfolio/contracts';
 
 export interface RepositorySelection {
   username: string;

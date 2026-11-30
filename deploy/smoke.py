@@ -2,6 +2,7 @@
 """Validate production TLS, routing, localized APIs and safe contact validation."""
 import argparse
 import json
+import re
 import ssl
 import sys
 from concurrent.futures import ThreadPoolExecutor
@@ -17,10 +18,12 @@ class NoRedirect(HTTPRedirectHandler):
 class Page(HTMLParser):
     def __init__(self):
         super().__init__()
-        self.assets, self.text, self.ignored = [], [], 0
+        self.assets, self.text, self.ignored, self.nonces = [], [], 0, []
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
-        if tag in ['script', 'style']: self.ignored += 1
+        if tag in ['script', 'style']:
+            self.ignored += 1
+            self.nonces.append(attrs.get('nonce'))
         if tag == 'script' and attrs.get('src'): self.assets.append(attrs['src'])
         if tag == 'link' and attrs.get('rel') == 'stylesheet': self.assets.append(attrs['href'])
     def handle_endtag(self, tag):
@@ -77,6 +80,11 @@ def check(base, ca_file):
         assert 'no-store' in headers.get('Cache-Control', '')
         parsed_page = Page()
         parsed_page.feed(html)
+        nonce = re.search(r"'nonce-([A-Za-z0-9+/=]+)'", headers.get('Content-Security-Policy', ''))
+        assert nonce and len(nonce[1]) >= 24, f'Missing SSR nonce policy at {path}'
+        assert parsed_page.nonces and all(value == nonce[1] for value in parsed_page.nonces), f'Unprotected script/style at {path}'
+        root_nonce = re.search(r'<app-root\b[^>]*\bngcspnonce="([^"]+)"', html, re.IGNORECASE)
+        assert root_nonce and root_nonce[1] == nonce[1], f'Missing client style nonce at {path}'
         assert expected in ''.join(parsed_page.text), f'Content missing from HTML at {path}'
         assert parsed_page.assets
         for asset in parsed_page.assets:

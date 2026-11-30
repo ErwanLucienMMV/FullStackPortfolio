@@ -1,0 +1,12 @@
+**/node_modules
+**/dist
+**/.angular
+.git
+.agents
+.codex
+.aws
+**/.env
+**/.env.*
+**/npm-debug.log*
+deploy/local
+**/*.pem

@@ -27,7 +27,7 @@ jobs:
           node-version: 26.13.1
       - run: node scripts/check-content.mjs
       - run: python3 -m unittest discover -s deploy/tests -v
-      - run: shellcheck deploy/*.sh
+      - run: shellcheck deploy/*.sh scripts/*.sh
       - name: Validate production Compose
         env:
           FRONTEND_IMAGE: portfolio-frontend:test
@@ -60,6 +60,8 @@ jobs:
           cache: npm
           cache-dependency-path: ${{ matrix.service }}/package-lock.json
       - run: npm ci
+      - run: npm run lint
+      - run: npm run audit
       - run: npm test
       - if: matrix.service == 'frontend'
         run: npm run build
@@ -86,9 +88,11 @@ jobs:
           cp deploy/backend.env.example "$DEPLOY_ROOT/backend.env"
           bash deploy/generate-certificate.sh "$DEPLOY_ROOT"
       # Build each image in sequence. Never launch competing background builds.
-      - run: docker build -f backend/Dockerfile.production -t "$BACKEND_IMAGE" backend
-      - run: docker build -f frontend/Dockerfile.production -t "$FRONTEND_IMAGE" frontend
-      - run: docker build --target ssr -f frontend/Dockerfile.production -t "$SSR_IMAGE" frontend
+      - run: docker build -f backend/Dockerfile.production -t "$BACKEND_IMAGE" .
+      - run: docker build -f frontend/Dockerfile.production -t "$FRONTEND_IMAGE" .
+      - run: docker build --target ssr -f frontend/Dockerfile.production -t "$SSR_IMAGE" .
+      - name: Scan production images for fixable high and critical vulnerabilities
+        run: bash scripts/scan-images.sh "$BACKEND_IMAGE" "$FRONTEND_IMAGE" "$SSR_IMAGE"
       - run: docker compose -f compose.production.yaml up -d --wait --wait-timeout 120
       - run: python3 deploy/smoke.py "$PUBLIC_URL" --ca-file "$DEPLOY_ROOT/tls/fullchain.pem"
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -112,6 +116,8 @@ jobs:
           docker compose -f compose.production.yaml up -d --force-recreate --no-deps --wait backend
           sleep 12
           python3 deploy/smoke.py "$PUBLIC_URL" --ca-file "$DEPLOY_ROOT/tls/fullchain.pem"
+      - name: Verify contact abuse protection on the disposable stack
+        run: python3 deploy/security_smoke.py "$PUBLIC_URL" --ca-file "$DEPLOY_ROOT/tls/fullchain.pem"
       - if: failure()
         run: docker compose -f compose.production.yaml logs --tail 100
       - if: always()
@@ -143,7 +149,7 @@ jobs:
       - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         id: backend
         with:
-          context: backend
+          context: .
           file: backend/Dockerfile.production
           platforms: linux/amd64,linux/arm64
           push: true
@@ -154,7 +160,7 @@ jobs:
       - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         id: frontend
         with:
-          context: frontend
+          context: .
           file: frontend/Dockerfile.production
           platforms: linux/amd64,linux/arm64
           push: true
@@ -165,7 +171,7 @@ jobs:
       - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         id: ssr
         with:
-          context: frontend
+          context: .
           file: frontend/Dockerfile.production
           target: ssr
           platforms: linux/amd64,linux/arm64
@@ -229,6 +235,12 @@ jobs:
           printf 'TLS_DOMAIN=localhost\nPUBLIC_URL=https://localhost:9042\nBIND_ADDRESS=127.0.0.1\nPROXY_PORT=9042\n' > "$DEPLOY_ROOT/.env"
           bash deploy/generate-certificate.sh "$DEPLOY_ROOT"
           bash "$DEPLOY_ROOT/releases/test/deploy.sh" "$DEPLOY_ROOT" "$DEPLOY_ROOT/releases/test"
+      - name: Scan exact published images on this architecture
+        run: |
+          mapfile -t images < <(docker compose --env-file "$DEPLOY_ROOT/.env" \
+            --env-file "$DEPLOY_ROOT/releases/test/release.env" \
+            -f "$DEPLOY_ROOT/releases/test/compose.production.yaml" config --images)
+          bash scripts/scan-images.sh "${images[@]}"
       - if: failure()
         run: |
           docker compose --env-file "$DEPLOY_ROOT/.env" --env-file "$DEPLOY_ROOT/releases/test/release.env" \

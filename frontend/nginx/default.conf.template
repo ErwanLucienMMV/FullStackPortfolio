@@ -1,5 +1,22 @@
 resolver ${NGINX_RESOLVER} valid=10s ipv6=off;
 
+# Empty keys exempt other API routes. Match Nest's case/trailing-slash variants too.
+map $uri $contact_rate_key {
+    default "";
+    ~*^/api/contact-form/?$ $binary_remote_addr;
+}
+limit_req_zone $contact_rate_key zone=portfolio_contact:1m rate=5r/m;
+map $status $portfolio_retry_after {
+    default "";
+    429 "60";
+}
+
+# SSR supplies a fresh nonce policy. Other responses use this restrictive default.
+map $upstream_http_content_security_policy $portfolio_csp {
+    default $upstream_http_content_security_policy;
+    "" "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https: data:; font-src 'self'; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'";
+}
+
 upstream portfolio_api {
     zone portfolio_api 64k;
     server backend:3000 resolve;

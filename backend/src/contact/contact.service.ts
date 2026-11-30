@@ -1,13 +1,8 @@
-import { BadRequestException, Injectable, ServiceUnavailableException } from '@nestjs/common';
-
-export interface ContactMessage {
-  name: string;
-  email: string;
-  subject: string;
-  message: string;
-}
-
-const FIELD_LIMITS = { name: 120, email: 254, subject: 200, message: 10_000 } as const;
+import { BadRequestException, Injectable, Logger, ServiceUnavailableException } from '@nestjs/common';
+import { CONTACT_FIELD_LIMITS as FIELD_LIMITS, contactFieldError } from '@portfolio/contracts';
+import type { ContactMessage } from '@portfolio/contracts';
+import { DependencyFailure, failureDetails } from '../diagnostics';
+export type { ContactMessage } from '@portfolio/contracts';
 
 export function contactMessage(value: unknown): ContactMessage {
   if (!value || typeof value !== 'object' || Array.isArray(value) ||
@@ -19,15 +14,11 @@ export function contactMessage(value: unknown): ContactMessage {
   const errors: string[] = [];
   for (const key of Object.keys(FIELD_LIMITS) as (keyof ContactMessage)[]) {
     const input = body[key];
-    if (typeof input !== 'string' || !input.trim() || input.trim().length > FIELD_LIMITS[key] ||
-      /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(input) || (key !== 'message' && /[\r\n]/.test(input))) {
+    if (contactFieldError(key, input)) {
       errors.push(`${key} must be a nonempty string of at most ${FIELD_LIMITS[key]} characters`);
     } else {
-      result[key] = input.trim();
+      result[key] = (input as string).trim();
     }
-  }
-  if (typeof result.email === 'string' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(result.email)) {
-    errors.push('email must be a valid email address');
   }
   if (errors.length) throw new BadRequestException(errors);
   return result;
@@ -35,15 +26,20 @@ export function contactMessage(value: unknown): ContactMessage {
 
 @Injectable()
 export class ContactService {
+  private readonly logger = new Logger(ContactService.name);
+
   async submit(body: unknown): Promise<void> {
     const message = contactMessage(body);
     const destination = process.env.CONTACT_WEBHOOK_URL;
-    if (!destination) throw new ServiceUnavailableException('Contact delivery is not configured');
+    if (!destination) {
+      this.logger.warn({ event: 'contact_delivery_failed', reason: 'not_configured' });
+      throw new ServiceUnavailableException('Contact delivery is not configured');
+    }
     try {
       const url = new URL(destination);
       const local = ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname);
       if ((url.protocol !== 'https:' && !(local && url.protocol === 'http:')) || url.username || url.password || url.hash) {
-        throw new Error('Invalid contact destination');
+        throw new DependencyFailure('invalid_destination');
       }
       const headers: Record<string, string> = { 'Content-Type': 'application/json', Accept: 'application/json' };
       if (process.env.CONTACT_WEBHOOK_TOKEN) headers.Authorization = `Bearer ${process.env.CONTACT_WEBHOOK_TOKEN}`;
@@ -52,8 +48,9 @@ export class ContactService {
         signal: AbortSignal.timeout(10_000), redirect: 'error',
       });
       await response.body?.cancel();
-      if (!response.ok) throw new Error('Contact destination rejected message');
-    } catch {
+      if (!response.ok) throw new DependencyFailure('webhook_rejected', response.status);
+    } catch (error) {
+      this.logger.warn({ event: 'contact_delivery_failed', ...failureDetails(error) });
       throw new ServiceUnavailableException('Contact delivery is temporarily unavailable');
     }
   }

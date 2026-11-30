@@ -6,6 +6,7 @@ x-runtime: &runtime
   read_only: true
   cap_drop: [ALL]
   security_opt: [no-new-privileges:true]
+  pids_limit: 128
   logging:
     driver: json-file
     options:
@@ -15,6 +16,8 @@ x-runtime: &runtime
 services:
   frontend:
     <<: *runtime
+    mem_limit: ${FRONTEND_MEMORY_LIMIT:-128m}
+    cpus: ${FRONTEND_CPU_LIMIT:-0.5}
     image: ${FRONTEND_IMAGE:?Set FRONTEND_IMAGE to the release image digest}
     ports:
       - "${BIND_ADDRESS:-0.0.0.0}:${PROXY_PORT:-9042}:8080"
@@ -41,9 +44,12 @@ services:
           create_host_path: false
   ssr:
     <<: *runtime
+    mem_limit: ${SSR_MEMORY_LIMIT:-512m}
+    cpus: ${SSR_CPU_LIMIT:-1.0}
     image: ${SSR_IMAGE:?Set SSR_IMAGE to the release SSR image digest}
     environment:
       NODE_ENV: production
+      NODE_OPTIONS: --max-old-space-size=384
       PORT: "4000"
       TLS_DOMAIN: ${TLS_DOMAIN:?Set TLS_DOMAIN to the certificate hostname}
       PORTFOLIO_API_TARGET: http://backend:3000
@@ -55,9 +61,12 @@ services:
       - /tmp:rw,noexec,nosuid,size=32m,mode=1777
   backend:
     <<: *runtime
+    mem_limit: ${BACKEND_MEMORY_LIMIT:-256m}
+    cpus: ${BACKEND_CPU_LIMIT:-1.0}
     image: ${BACKEND_IMAGE:?Set BACKEND_IMAGE to the release image digest}
     environment:
       NODE_ENV: production
+      NODE_OPTIONS: --max-old-space-size=192
       PORT: "3000"
       PORTFOLIO_DOCUMENTS_DIR: /app/documents
     env_file:

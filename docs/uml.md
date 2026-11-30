@@ -14,8 +14,8 @@ The views focus on application classes, contracts, and important runtime paths.
 Framework internals and incidental members are omitted. Dashed class arrows are
 dependencies; solid arrows are associations. TypeScript interfaces are marked
 `interface`; they are data contracts, not database entities. The frontend and
-backend declare corresponding contracts separately rather than importing one
-shared package. Optional members are marked `?`, and `readonly` is omitted for
+backend consume canonical contracts from the local `@portfolio/contracts` package.
+Optional members are marked `?`, and `readonly` is omitted for
 readability.
 
 | Diagram source | Standalone image |

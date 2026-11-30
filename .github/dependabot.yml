@@ -1,0 +1,21 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directories: ["/backend", "/frontend"]
+    schedule:
+      interval: weekly
+    groups:
+      angular:
+        patterns: ["@angular/*"]
+      nestjs:
+        patterns: ["@nestjs/*"]
+      lint:
+        patterns: ["eslint", "@eslint/*", "typescript-eslint", "@typescript-eslint/*"]
+  - package-ecosystem: docker
+    directories: ["/backend", "/frontend", "/scripts"]
+    schedule:
+      interval: weekly
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

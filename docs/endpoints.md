@@ -449,6 +449,15 @@ HTTP error, network failure, or no response within 15 seconds, it displays
 allows another attempt. It does not automatically retry this POST or simulate a
 successful send. Navigating away cancels the frontend request.
 
+The browser and backend share field lengths, email rules and control-character
+validation through `@portfolio/contracts`; the form shows the affected field and
+maximum length before sending invalid input. Production Nginx limits submissions
+per connecting client IP to five per minute with a burst of three immediate
+requests, including case/trailing-slash URL variants. Rejections return `429` with
+`Retry-After: 60`; the form asks the visitor to wait while preserving their input.
+Only the public Nginx ingress is exposed in production. Dependency failures emit
+sanitized server-side event/reason categories and upstream status codes.
+
 ## GitHub activity statistics
 
 `GET /stats/github`

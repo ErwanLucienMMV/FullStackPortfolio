@@ -12,18 +12,18 @@
   <section class="panel contact-form"><p class="eyebrow" i18n="@@sendMessage">Envoyer un message</p><h2 i18n="@@contactFormTitle">Un projet ? Une opportunité ?</h2>
     <form (submit)="submit($event)" novalidate [attr.aria-busy]="status() === 'sending'">
       <div class="form-row">
-        <label><span i18n="@@nameLabel">Nom</span><input name="name" autocomplete="name" required [disabled]="status() === 'sending'" [attr.aria-invalid]="errors().name || null" [attr.aria-describedby]="errors().name ? 'name-error' : null" placeholder="Votre nom" i18n-placeholder="@@namePlaceholder">
-          @if (errors().name) { <small class="field-error" id="name-error" role="alert" i18n="@@nameRequired">Veuillez renseigner votre nom.</small> }
+        <label><span i18n="@@nameLabel">Nom</span><input name="name" [attr.maxlength]="limits.name" autocomplete="name" required [disabled]="status() === 'sending'" [attr.aria-invalid]="!!errors().name || null" [attr.aria-describedby]="errors().name ? 'name-error' : null" placeholder="Votre nom" i18n-placeholder="@@namePlaceholder">
+          @if (errors().name) { <small class="field-error" id="name-error" role="alert">{{ fieldError('name') }}</small> }
         </label>
-        <label><span i18n="@@emailLabel">Email</span><input name="email" type="email" autocomplete="email" required [attr.pattern]="emailPattern.source" [disabled]="status() === 'sending'" [attr.aria-invalid]="errors().email || null" [attr.aria-describedby]="errors().email ? 'email-error' : null" placeholder="vous@entreprise.fr" i18n-placeholder="@@emailPlaceholder">
-          @if (errors().email) { <small class="field-error" id="email-error" role="alert" i18n="@@emailInvalid">Veuillez saisir une adresse email valide.</small> }
+        <label><span i18n="@@emailLabel">Email</span><input name="email" [attr.maxlength]="limits.email" type="email" autocomplete="email" required [attr.pattern]="emailPattern.source" [disabled]="status() === 'sending'" [attr.aria-invalid]="!!errors().email || null" [attr.aria-describedby]="errors().email ? 'email-error' : null" placeholder="vous@entreprise.fr" i18n-placeholder="@@emailPlaceholder">
+          @if (errors().email) { <small class="field-error" id="email-error" role="alert">{{ fieldError('email') }}</small> }
         </label>
       </div>
-      <label><span i18n="@@subjectLabel">Objet</span><input name="subject" required [disabled]="status() === 'sending'" [attr.aria-invalid]="errors().subject || null" [attr.aria-describedby]="errors().subject ? 'subject-error' : null" placeholder="De quoi souhaitez-vous parler ?" i18n-placeholder="@@subjectPlaceholder">
-        @if (errors().subject) { <small class="field-error" id="subject-error" role="alert" i18n="@@subjectRequired">Veuillez renseigner l’objet de votre message.</small> }
+      <label><span i18n="@@subjectLabel">Objet</span><input name="subject" [attr.maxlength]="limits.subject" required [disabled]="status() === 'sending'" [attr.aria-invalid]="!!errors().subject || null" [attr.aria-describedby]="errors().subject ? 'subject-error' : null" placeholder="De quoi souhaitez-vous parler ?" i18n-placeholder="@@subjectPlaceholder">
+        @if (errors().subject) { <small class="field-error" id="subject-error" role="alert">{{ fieldError('subject') }}</small> }
       </label>
-      <label><span i18n="@@messageLabel">Message</span><textarea name="message" required rows="3" [disabled]="status() === 'sending'" [attr.aria-invalid]="errors().message || null" [attr.aria-describedby]="errors().message ? 'message-error' : null" placeholder="Écrivez votre message ici…" i18n-placeholder="@@messagePlaceholder"></textarea>
-        @if (errors().message) { <small class="field-error" id="message-error" role="alert" i18n="@@messageRequired">Veuillez écrire un message.</small> }
+      <label><span i18n="@@messageLabel">Message</span><textarea name="message" [attr.maxlength]="limits.message" required rows="3" [disabled]="status() === 'sending'" [attr.aria-invalid]="!!errors().message || null" [attr.aria-describedby]="errors().message ? 'message-error' : null" placeholder="Écrivez votre message ici…" i18n-placeholder="@@messagePlaceholder"></textarea>
+        @if (errors().message) { <small class="field-error" id="message-error" role="alert">{{ fieldError('message') }}</small> }
       </label>
       <button type="submit" class="button button-primary" [disabled]="status() === 'sending'">
         @if (status() === 'sending') {
@@ -33,7 +33,8 @@
         }
       </button>
       @if (status() === 'sending') { <p class="form-note" role="status" i18n="@@contactProcessing">Votre message est en cours de traitement…</p> }
-      @if (status() === 'error') { <p class="form-note field-error" role="alert" i18n="@@contactError">Une erreur s'est produite</p> }
+      @if (status() === 'error' && rateLimited()) { <p class="form-note field-error" role="alert" i18n="@@contactRateLimited">Trop de messages envoyés. Patientez une minute avant de réessayer.</p> }
+      @if (status() === 'error' && !rateLimited()) { <p class="form-note field-error" role="alert" i18n="@@contactError">Une erreur s'est produite</p> }
       @if (status() === 'success') { <p class="form-note" role="status" i18n="@@contactSuccess">Votre message a bien été envoyé.</p> }
     </form>
   </section>

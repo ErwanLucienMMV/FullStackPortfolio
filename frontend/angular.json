@@ -57,7 +57,19 @@
                 "fr",
                 "en"
               ],
-              "i18nMissingTranslation": "error"
+              "i18nMissingTranslation": "error",
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "50kB",
+                  "maximumError": "75kB"
+                },
+                {
+                  "type": "allScript",
+                  "maximumWarning": "500kB",
+                  "maximumError": "650kB"
+                }
+              ]
             },
             "development": {
               "optimization": false,

@@ -2,8 +2,10 @@ import { AngularNodeAppEngine, createNodeRequestHandler, isMainModule, writeResp
 import { createServer, IncomingMessage, ServerResponse, request as httpRequest } from 'node:http';
 import { request as httpsRequest } from 'node:https';
 import { readFile } from 'node:fs/promises';
+import { randomBytes } from 'node:crypto';
 import { extname, resolve, sep } from 'node:path';
 import { PAGE_PATHS } from './app/core/locale-routing';
+import { contentSecurityPolicy, secureHtml } from './security';
 
 const browserDirectory = resolve(import.meta.dirname, '../browser');
 const legacyPages = new Set(Object.values(PAGE_PATHS.fr).filter(Boolean).map(slug => '/' + slug));
@@ -66,8 +68,17 @@ async function handler(request: IncomingMessage, response: ServerResponse) {
     }
     const rendered = await engine.handle(request);
     if (rendered) {
-      rendered.headers.set('Cache-Control', 'no-store');
-      await writeResponseToNodeResponse(rendered, response);
+      const headers = new Headers(rendered.headers);
+      headers.set('Cache-Control', 'no-store');
+      if (headers.get('Content-Type')?.includes('text/html')) {
+        const nonce = randomBytes(24).toString('base64');
+        headers.set('Content-Security-Policy', contentSecurityPolicy(nonce));
+        headers.delete('Content-Length');
+        const body = secureHtml(await rendered.text(), nonce);
+        await writeResponseToNodeResponse(new Response(body, { status: rendered.status, statusText: rendered.statusText, headers }), response);
+      } else {
+        await writeResponseToNodeResponse(new Response(rendered.body, { status: rendered.status, statusText: rendered.statusText, headers }), response);
+      }
     } else { response.writeHead(404).end('Not found'); }
   } catch (error) {
     console.error('Server rendering failed', error);

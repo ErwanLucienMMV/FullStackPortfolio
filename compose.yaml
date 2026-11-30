@@ -3,7 +3,8 @@ name: fullstackportfolio
 services:
   angular:
     build:
-      context: ./frontend
+      context: .
+      dockerfile: frontend/Dockerfile
     image: fullstackportfolio-angular:22.3.0
     init: true
     ports:
@@ -20,7 +21,8 @@ services:
 
   nestjs:
     build:
-      context: ./backend
+      context: .
+      dockerfile: backend/Dockerfile
     image: fullstackportfolio-nestjs:12.6.0
     init: true
     ports:

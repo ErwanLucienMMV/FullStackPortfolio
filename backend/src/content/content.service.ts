@@ -1,12 +1,14 @@
-import { Injectable, NotFoundException, ServiceUnavailableException, StreamableFile } from '@nestjs/common';
+import { Injectable, Logger, NotFoundException, ServiceUnavailableException, StreamableFile } from '@nestjs/common';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { PROJECT_CATEGORIES } from './content.types';
 import type { JourneyEntry, Project, ProjectCategory, TechnicalSkill } from './content.types';
 import { contentLocale, validContent } from './content.validation';
+import { DependencyFailure, failureDetails } from '../diagnostics';
 
 @Injectable()
 export class ContentService {
+  private readonly logger = new Logger(ContentService.name);
   async diagram(name: string): Promise<StreamableFile> {
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*\.svg$/.test(name)) {
       throw new NotFoundException('Diagram not found');
@@ -19,6 +21,7 @@ export class ContentService {
       });
     } catch (error) {
       if ((error as NodeJS.ErrnoException).code === 'ENOENT') throw new NotFoundException('Diagram not found');
+      this.logger.error({ event: 'diagram_load_failed', ...failureDetails(error) });
       throw new ServiceUnavailableException('Portfolio diagram is temporarily unavailable');
     }
   }
@@ -44,9 +47,10 @@ export class ContentService {
     const directory = process.env.PORTFOLIO_CONTENT_DIR || join(__dirname, 'data');
     try {
       const value: unknown = JSON.parse(await readFile(join(directory, `${resource}.${language}.json`), 'utf8'));
-      if (!validContent(resource, value)) throw new Error('Invalid portfolio content');
+      if (!validContent(resource, value)) throw new DependencyFailure('invalid_content_schema');
       return value as T;
-    } catch {
+    } catch (error) {
+      this.logger.error({ event: 'content_load_failed', resource, locale: language, ...failureDetails(error) });
       throw new ServiceUnavailableException('Portfolio content is temporarily unavailable');
     }
   }
