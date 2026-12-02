@@ -1,7 +1,8 @@
 {
   "locale": "en",
   "translations": {
-    "staticContact": "To get in touch, find me on LinkedIn.",
+    "staticContact": "This form requires the backend server to send your message. It is unavailable on this static version of the site.",
+    "contactBackendUnavailable": "The messaging service is unavailable or not responding. This form requires the backend server to send your message. Please try again later.",
     "skipToContent": "Skip to content",
     "brandHome": "Erwan Maigne Montamat — Home",
     "menu": "Menu",

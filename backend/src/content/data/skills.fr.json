@@ -2,50 +2,46 @@
   {
     "id": "c",
     "name": "C",
-    "rating": null,
+    "rating": 6,
     "certifications": [],
-    "contexts": []
+    "contexts": [
+      "Projets de l’EPITA et de l’école 42 (minishell, miniRT, perfectCourse, OCR de résolution de sudoku)"
+    ]
   },
   {
     "id": "cpp",
     "name": "C++",
-    "rating": null,
+    "rating": 6,
     "certifications": [],
-    "contexts": []
+    "contexts": [
+      "Projets de 42 : les différentes piscines CPP, IRC"
+    ]
   },
   {
     "id": "sql",
     "name": "SQL",
-    "rating": null,
+    "rating": 7,
     "certifications": [],
-    "contexts": []
+    "contexts": [
+      "HNServices, migrations SQL sur des projets de 42 : Transcendance, Inception"
+    ]
   },
   {
     "id": "linux",
     "name": "Linux",
-    "rating": null,
+    "rating": 6,
     "certifications": [],
-    "contexts": []
+    "contexts": [
+      "Développement sur Ubuntu et Fedora, compréhension du système de permissions et de l’exécution de Bash via minishell et les challenges Root-Me"
+    ]
   },
   {
     "id": "git",
     "name": "Git",
-    "rating": null,
+    "rating": 8,
     "certifications": [],
-    "contexts": []
-  },
-  {
-    "id": "gdb",
-    "name": "GDB",
-    "rating": null,
-    "certifications": [],
-    "contexts": []
-  },
-  {
-    "id": "valgrind",
-    "name": "Valgrind",
-    "rating": null,
-    "certifications": [],
-    "contexts": []
+    "contexts": [
+      "HNServices, 42, l’EPITA : travail collaboratif via l’utilisation de multiples branches, gestion des merges, des rebases et des conflits"
+    ]
   }
 ]

@@ -3,7 +3,7 @@ import { CONTACT_EMAIL_PATTERN, CONTACT_FIELD_LIMITS, contactFieldError } from '
 import type { ContactFieldError } from '@portfolio/contracts';
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { timeout } from 'rxjs';
+import { TimeoutError, timeout } from 'rxjs';
 import { PORTFOLIO_CONFIG } from '../core/portfolio.config';
 import { ContactMessage } from '../core/portfolio.models';
 import { DocumentPanelComponent } from '../shared/document-panel.component';
@@ -25,6 +25,7 @@ export class ContactPage {
   readonly errors = signal<Partial<Record<keyof ContactMessage, ContactFieldError>>>({});
   readonly status = signal<'idle' | 'sending' | 'success' | 'error'>('idle');
   readonly rateLimited = signal(false);
+  readonly backendUnavailable = signal(false);
 
   fieldError(field: keyof ContactMessage): string {
     const error = this.errors()[field];
@@ -60,6 +61,7 @@ export class ContactPage {
     this.errors.set(errors);
     this.status.set('idle');
     this.rateLimited.set(false);
+    this.backendUnavailable.set(false);
     if (Object.values(errors).some(Boolean)) return;
 
     this.status.set('sending');
@@ -73,6 +75,8 @@ export class ContactPage {
       },
       error: (error: unknown) => {
         this.rateLimited.set(error instanceof HttpErrorResponse && error.status === 429);
+        this.backendUnavailable.set(error instanceof TimeoutError || (error instanceof HttpErrorResponse &&
+          (error.status === 0 || error.status === 404 || error.status >= 500)));
         this.status.set('error');
       },
     });

@@ -2,50 +2,46 @@
   {
     "id": "c",
     "name": "C",
-    "rating": null,
+    "rating": 6,
     "certifications": [],
-    "contexts": []
+    "contexts": [
+      "Projects at EPITA and 42 (minishell, miniRT, perfectCourse, OCR for solving sudoku puzzles)"
+    ]
   },
   {
     "id": "cpp",
     "name": "C++",
-    "rating": null,
+    "rating": 6,
     "certifications": [],
-    "contexts": []
+    "contexts": [
+      "42 projects: the various CPP Piscines, IRC"
+    ]
   },
   {
     "id": "sql",
     "name": "SQL",
-    "rating": null,
+    "rating": 7,
     "certifications": [],
-    "contexts": []
+    "contexts": [
+      "HNServices, SQL migrations on 42 projects: Transcendance, Inception"
+    ]
   },
   {
     "id": "linux",
     "name": "Linux",
-    "rating": null,
+    "rating": 6,
     "certifications": [],
-    "contexts": []
+    "contexts": [
+      "Development on Ubuntu and Fedora, understanding filesystem permissions and Bash execution through minishell and Root-Me challenges"
+    ]
   },
   {
     "id": "git",
     "name": "Git",
-    "rating": null,
+    "rating": 8,
     "certifications": [],
-    "contexts": []
-  },
-  {
-    "id": "gdb",
-    "name": "GDB",
-    "rating": null,
-    "certifications": [],
-    "contexts": []
-  },
-  {
-    "id": "valgrind",
-    "name": "Valgrind",
-    "rating": null,
-    "certifications": [],
-    "contexts": []
+    "contexts": [
+      "HNServices, 42, EPITA: collaborative work using multiple branches, managing merges, rebases, and conflicts"
+    ]
   }
 ]

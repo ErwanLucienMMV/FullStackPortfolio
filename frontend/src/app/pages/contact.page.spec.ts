@@ -86,12 +86,12 @@ describe('ContactPage', () => {
     expect(field('message').value).toBe('Bonjour !');
   });
 
-  it('shows the requested error, keeps entered text, and allows retry after an API failure', () => {
+  it('explains backend unavailability, keeps entered text, and allows retry after an API failure', () => {
     fill();
     submit();
     http.expectOne('/api/contact-form').flush({}, { status: 500, statusText: 'Error' });
     fixture.detectChanges();
-    expect(form.querySelector('[role="alert"]')!.textContent).toBe("Une erreur s'est produite");
+    expect(form.querySelector('[role="alert"]')!.textContent).toContain('Ce formulaire nécessite le serveur backend');
     expect(form.querySelector('.submit-spinner')).toBeNull();
     expect(field('message').value).toBe('Bonjour !');
     expect(form.querySelector('button')!.disabled).toBe(false);
@@ -102,12 +102,12 @@ describe('ContactPage', () => {
     expect(form.textContent).toContain('Votre message a bien été envoyé.');
   });
 
-  it('shows the requested error when the server cannot be reached', () => {
+  it('explains why the form cannot send when the server cannot be reached', () => {
     fill();
     submit();
     http.expectOne('/api/contact-form').error(new ProgressEvent('error'));
     fixture.detectChanges();
-    expect(form.querySelector('[role="alert"]')!.textContent).toBe("Une erreur s'est produite");
+    expect(form.querySelector('[role="alert"]')!.textContent).toContain('Ce formulaire nécessite le serveur backend');
     expect(form.querySelector('.submit-spinner')).toBeNull();
   });
 
@@ -119,7 +119,7 @@ describe('ContactPage', () => {
     vi.advanceTimersByTime(15_000);
     fixture.detectChanges();
     expect(request.cancelled).toBe(true);
-    expect(form.querySelector('[role="alert"]')!.textContent).toBe("Une erreur s'est produite");
+    expect(form.querySelector('[role="alert"]')!.textContent).toContain('Ce formulaire nécessite le serveur backend');
     expect(form.querySelector('.submit-spinner')).toBeNull();
     expect(form.querySelector('button')!.disabled).toBe(false);
   });

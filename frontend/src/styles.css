@@ -210,6 +210,7 @@ ul, ol { padding: 0; margin: 0; }
 .contact-form textarea { min-height: 38px; max-height: 250px; }
 .contact-form input::placeholder, .contact-form textarea::placeholder { color: #c0cddd; opacity: 1; }
 .contact-form .form-note { font-size: 12px; margin-top: 16px; }
+.contact-form .contact-notice { padding: 14px 16px; border: 1px solid var(--border); border-left: 3px solid var(--orange); border-radius: 10px; background: var(--raised); color: var(--text); font-size: .875rem; line-height: 1.6; }
 .contact-form .field-error { display: block; color: #ffb4b4; margin-top: 10px; }
 .submit-spinner { display: inline-block; width: 18px; height: 18px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: submit-spin .7s linear infinite; }
 @keyframes submit-spin { to { transform: rotate(360deg); } }

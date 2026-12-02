@@ -11,7 +11,7 @@
   </section>
   <section class="panel contact-form"><p class="eyebrow" i18n="@@sendMessage">Envoyer un message</p><h2 i18n="@@contactFormTitle">Un projet ? Une opportunité ?</h2>
     @if (config.source === 'fixtures') {
-      <p class="form-note" role="status" i18n="@@staticContact">Pour me contacter, retrouvez-moi sur LinkedIn.</p>
+      <p class="form-note contact-notice" role="status" i18n="@@staticContact">Ce formulaire nécessite le serveur backend pour envoyer votre message. Il est indisponible sur cette version statique du site.</p>
     } @else {
     <form (submit)="submit($event)" novalidate [attr.aria-busy]="status() === 'sending'">
       <div class="form-row">
@@ -37,7 +37,8 @@
       </button>
       @if (status() === 'sending') { <p class="form-note" role="status" i18n="@@contactProcessing">Votre message est en cours de traitement…</p> }
       @if (status() === 'error' && rateLimited()) { <p class="form-note field-error" role="alert" i18n="@@contactRateLimited">Trop de messages envoyés. Patientez une minute avant de réessayer.</p> }
-      @if (status() === 'error' && !rateLimited()) { <p class="form-note field-error" role="alert" i18n="@@contactError">Une erreur s'est produite</p> }
+      @if (status() === 'error' && backendUnavailable()) { <p class="form-note contact-notice" role="alert" i18n="@@contactBackendUnavailable">Le service d’envoi est indisponible ou ne répond pas. Ce formulaire nécessite le serveur backend pour envoyer votre message. Réessayez plus tard.</p> }
+      @if (status() === 'error' && !rateLimited() && !backendUnavailable()) { <p class="form-note field-error" role="alert" i18n="@@contactError">Une erreur s'est produite</p> }
       @if (status() === 'success') { <p class="form-note" role="status" i18n="@@contactSuccess">Votre message a bien été envoyé.</p> }
     </form>
     }

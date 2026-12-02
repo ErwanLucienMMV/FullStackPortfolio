@@ -64,6 +64,7 @@ try {
   await page.goto(url('fr/contact'));
   await page.locator('h1').waitFor();
   assert.equal(await page.locator('form').count(), 0, 'Static hosting must offer direct contact');
+  assert.match(await page.locator('.contact-notice[role="status"]').textContent(), /nécessite le serveur backend/);
   await page.locator('#cv').scrollIntoViewIfNeeded();
   const download = page.locator('a[download="resume.fr.pdf"]');
   await download.waitFor();
@@ -74,6 +75,7 @@ try {
   assert.equal((await pdf.body()).subarray(0, 5).toString(), '%PDF-');
   assert.equal(await page.locator('iframe.cv-preview').getAttribute('src'), pdfUrl.href);
   await page.goto(url('en/contact'));
+  assert.match(await page.locator('.contact-notice[role="status"]').textContent(), /requires the backend server/);
   await page.locator('#resume').scrollIntoViewIfNeeded();
   await page.locator('.cv-placeholder').waitFor();
   assert.equal(await page.locator('a[download]').count(), 0, 'Missing English documents must remain unavailable');

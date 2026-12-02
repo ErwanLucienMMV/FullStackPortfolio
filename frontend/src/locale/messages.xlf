@@ -304,7 +304,7 @@
         <note category="location">src/app/pages/contact.page.html:14,16</note>
       </notes>
       <segment>
-        <source>Pour me contacter, retrouvez-moi sur LinkedIn.</source>
+        <source>Ce formulaire nécessite le serveur backend pour envoyer votre message. Il est indisponible sur cette version statique du site.</source>
       </segment>
     </unit>
     <unit id="nameLabel">
@@ -401,6 +401,11 @@
       </notes>
       <segment>
         <source>Trop de messages envoyés. Patientez une minute avant de réessayer.</source>
+      </segment>
+    </unit>
+    <unit id="contactBackendUnavailable">
+      <segment>
+        <source>Le service d’envoi est indisponible ou ne répond pas. Ce formulaire nécessite le serveur backend pour envoyer votre message. Réessayez plus tard.</source>
       </segment>
     </unit>
     <unit id="contactError">
