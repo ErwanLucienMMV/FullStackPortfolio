@@ -43,5 +43,32 @@
     "contexts": [
       "HNServices, 42, l’EPITA : travail collaboratif via l’utilisation de multiples branches, gestion des merges, des rebases et des conflits"
     ]
+  },
+  {
+    "id": "typescript",
+    "name": "TypeScript",
+    "rating": 8,
+    "certifications": [],
+    "contexts": [
+      "Projets personnels, HNServices et école 42 avec NestJS et Angular principalement"
+    ]
+  },
+  {
+    "id": "html",
+    "name": "HTML",
+    "rating": 7,
+    "certifications": [],
+    "contexts": [
+      "Projets personnels, HNServices et école 42"
+    ]
+  },
+  {
+    "id": "css",
+    "name": "CSS",
+    "rating": 7,
+    "certifications": [],
+    "contexts": [
+      "Projets personnels, HNServices et école 42"
+    ]
   }
 ]

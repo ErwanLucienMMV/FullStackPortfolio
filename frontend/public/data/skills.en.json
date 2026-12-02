@@ -43,5 +43,32 @@
     "contexts": [
       "HNServices, 42, EPITA: collaborative work using multiple branches, managing merges, rebases, and conflicts"
     ]
+  },
+  {
+    "id": "typescript",
+    "name": "TypeScript",
+    "rating": 8,
+    "certifications": [],
+    "contexts": [
+      "Personal projects, HNServices, and 42, mainly using NestJS and Angular"
+    ]
+  },
+  {
+    "id": "html",
+    "name": "HTML",
+    "rating": 7,
+    "certifications": [],
+    "contexts": [
+      "Personal projects, HNServices, and 42"
+    ]
+  },
+  {
+    "id": "css",
+    "name": "CSS",
+    "rating": 7,
+    "certifications": [],
+    "contexts": [
+      "Personal projects, HNServices, and 42"
+    ]
   }
 ]

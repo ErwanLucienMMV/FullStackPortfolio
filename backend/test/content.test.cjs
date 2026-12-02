@@ -122,8 +122,8 @@ test('portfolio routes serve localized editable content and real document files'
       const skills = await browser(`/api/skills?locale=${locale}`);
       assert.equal(skills.status, 200);
       const values = await skills.json();
-      assert.deepEqual(values.map(skill => skill.id), ['c', 'cpp', 'sql', 'linux', 'git']);
-      assert.deepEqual(values.map(skill => skill.rating), [6, 6, 7, 6, 8]);
+      assert.deepEqual(values.map(skill => skill.id), ['c', 'cpp', 'sql', 'linux', 'git', 'typescript', 'html', 'css']);
+      assert.deepEqual(values.map(skill => skill.rating), [6, 6, 7, 6, 8, 8, 7, 7]);
       assert.deepEqual(values[0].certifications, []);
       assert.ok(values.every(skill => skill.contexts.length > 0));
       const fallback = JSON.parse(await readFile(join(__dirname, `../../frontend/public/data/skills.${locale}.json`), 'utf8'));
