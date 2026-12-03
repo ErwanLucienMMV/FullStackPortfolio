@@ -1,4 +1,4 @@
-FROM docker.io/library/node:26.13.1-bookworm-slim AS build
+FROM docker.io/library/node:26.14.0-bookworm-slim AS build
 ENV NG_CLI_ANALYTICS=false NG_BUILD_MAX_WORKERS=2
 WORKDIR /app
 COPY contracts /contracts
@@ -10,7 +10,7 @@ RUN npm run build
 FROM build AS runtime-dependencies
 RUN npm prune --omit=dev
 
-FROM docker.io/library/node:26.13.1-bookworm-slim AS ssr
+FROM docker.io/library/node:26.14.0-bookworm-slim AS ssr
 RUN apt-get update && apt-get upgrade -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/* /usr/local/lib/node_modules/npm /opt/yarn-* \
     && rm -f /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/yarn /usr/local/bin/yarnpkg
@@ -29,8 +29,9 @@ CMD ["node", "dist/portfolio/server/server.mjs"]
 FROM docker.io/nginxinc/nginx-unprivileged:stable-alpine@sha256:f5116ed4606f3eb015dd4a8e28cb9b351476dc0ad4bc6e9f93b19cec130cdf03 AS production
 USER root
 RUN apk del nginx-module-geoip nginx-module-image-filter nginx-module-njs nginx-module-xslt \
-    && apk add --no-cache --upgrade --repository https://nginx.org/packages/alpine/v3.24/main nginx \
-    && apk upgrade --no-cache
+    && apk add --no-cache --upgrade --repository https://nginx.org/packages/alpine/v3.24/main 'nginx>=1.30.8-r1' \
+    && apk upgrade --no-cache \
+    && apk add --no-cache --upgrade 'libcrypto3>=3.5.10-r0' 'libssl3>=3.5.10-r0'
 USER 101
 COPY --from=build /app/dist/portfolio/browser /usr/share/nginx/html
 COPY frontend/nginx/default.conf.template /etc/nginx/templates/default.conf.template

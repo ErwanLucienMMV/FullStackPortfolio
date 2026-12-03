@@ -1,4 +1,4 @@
-FROM docker.io/library/node:26.13.1-bookworm-slim AS build
+FROM docker.io/library/node:26.14.0-bookworm-slim AS build
 WORKDIR /app
 COPY contracts /contracts
 COPY backend/package.json backend/package-lock.json ./
@@ -7,7 +7,7 @@ COPY backend/nest-cli.json backend/tsconfig.json ./
 COPY backend/src ./src
 RUN npm run build && npm prune --omit=dev
 
-FROM docker.io/library/node:26.13.1-bookworm-slim AS production
+FROM docker.io/library/node:26.14.0-bookworm-slim AS production
 RUN apt-get update && apt-get upgrade -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/* /usr/local/lib/node_modules/npm /opt/yarn-* \
     && rm -f /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/yarn /usr/local/bin/yarnpkg
