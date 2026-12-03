@@ -47,7 +47,7 @@ docker compose up --build
 Open the portfolio at <http://localhost:4200>. The API runs at
 <http://localhost:3000>. Both applications support live reload.
 
-For native development, use Node.js **26.13.1 or later**, run `npm ci` in both
+For native development, use Node.js **26 LTS, version 26.14.0 or later in the 26.x line**, run `npm ci` in both
 `backend/` and `frontend/`, then run `npm run start:dev` in the backend and
 `npm start` in the frontend. The frontend development proxy connects to the API.
 

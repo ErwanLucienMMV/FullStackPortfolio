@@ -5,7 +5,7 @@ services:
     build:
       context: .
       dockerfile: frontend/Dockerfile
-    image: fullstackportfolio-angular:22.3.0
+    image: fullstackportfolio-angular:22.3.2
     init: true
     ports:
       - "127.0.0.1:4200:4200"
@@ -23,7 +23,7 @@ services:
     build:
       context: .
       dockerfile: backend/Dockerfile
-    image: fullstackportfolio-nestjs:12.6.0
+    image: fullstackportfolio-nestjs:12.6.3
     init: true
     ports:
       - "127.0.0.1:3000:3000"
