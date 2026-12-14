@@ -1,4 +1,4 @@
-FROM docker.io/library/node:26.14.0-bookworm-slim
+FROM docker.io/library/node:26.15.0-bookworm-slim
 
 RUN apt-get update && apt-get upgrade -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
