@@ -40,8 +40,8 @@
     "typescript": "6.0.3",
     "@types/node": "26.6.11",
     "playwright": "1.65.1",
-    "eslint": "10.16.0",
+    "eslint": "10.17.0",
     "@eslint/js": "10.0.1",
-    "typescript-eslint": "8.74.0"
+    "typescript-eslint": "8.76.0"
   }
 }
